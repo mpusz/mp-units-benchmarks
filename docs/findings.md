@@ -3051,6 +3051,31 @@ Without the lazy dimension and the concatenation constructor the tree reads -1.7
 
 **One corpus fix on the way.** `real_life/glide_computer` had stopped compiling against master: its two coordinate formatters compared a quantity with a literal `0`, which mp-units #885 replaced with `mp_units::zero`. The frozen snapshot now carries that one edit and says so in its header. It compiles only from that change on, so a comparison against an older ref loses the row.
 
+## 37. A non-dependent local in a function template is paid for by every TU
+
+mp-units #900 made an origin offset that doesn't fit its representation type a compile error. Its merge (`ca6ca9aac6`) turned the gate red on `control/core_only`, the workflow that includes the framework and defines nothing: +3.4 % constraint checks (43,253 -> 44,722), with instantiations and constant evaluations in the advisory band. A TU that uses no point could not have called the new check, so the cost had to sit in the header itself.
+
+`bench.py attribute ca6ca9aac6^1 ca6ca9aac6 --workflows control/core_only` named it. The instantiations that moved were `std::optional<>` and its five libc++ bases, `std::cmp_less` and `std::cmp_greater`, and the constant evaluations were in libc++'s `optional` and `cmp.h`. Two `consteval` function templates of the new check, `exact_value_in` and `exact_sum_in`, declared a local each:
+
+```cpp
+constexpr std::optional<std::uintmax_t> multiplier = try_get_value<std::uintmax_t>(factor);
+if (!multiplier || !std::in_range<std::intmax_t>(*multiplier) || ...) return {};
+```
+
+The initializer depends on the template parameters, and the type doesn't. A non-dependent construct is checked where the template is defined ([temp.res]), so clang completes `std::optional<std::uintmax_t>` at that point, and resolves and instantiates the `std::in_range` calls, whose argument `*multiplier` has a non-dependent type too. Every TU that includes the header pays for that, whether it instantiates the template or not. Declaring the locals `constexpr auto` makes their type dependent, through the initializer, and the work waits for an instantiation. Locally, clang 23 and libc++ (whose counts differ from the CI runner's):
+
+| `control/core_only` | instantiations | constant evaluations | constraint checks |
+|---|---:|---:|---:|
+| before #900 (`db9aab77ef`) | 2,207 | 5,774 | 50,388 |
+| master with #900 (`b0655bccc0`) | 2,240 | 5,832 | 50,872 |
+| master, the two locals `auto` (mp-units `8ac55a3b5e`) | 2,208 | 5,778 | 50,522 |
+
+The 134 constraint checks that stay (+0.27 %) are the declarations #900 added. No baseline was re-recorded for #900.
+
+**The same spelling advice, inverted.** §36 defers a static data member of a class template by writing its type in front of the initializer, `decltype(...)` instead of `auto`. A member's declaration is instantiated with every specialization, and `auto` forces the initializer to be evaluated to learn the type. A local of a function template is the opposite case. A written type that names no template parameter is resolved at the definition, and `auto` is what defers. Both follow from one rule. The cost lands wherever the compiler first has to know a type, so a type that is not needed yet should depend on something that is not known yet.
+
+**How to find the next one.** A workflow that defines nothing, `control/core_only` or an umbrella, should show no instantiation of a template its headers merely use inside a function template. In its `attribute` table, any `std::` class template that appears or grows between two refs (`optional`, `array`, `pair`, `tuple`, `basic_string_view`) points at a non-dependent type in a template body. The grep that follows is for `constexpr std::` and `const std::` declarations inside function templates whose initializer is dependent.
+
 ## Talk skeleton
 
 Most compile-time talks are about IWYU, qualified lookup, forward declarations, and PCH hygiene. That
@@ -3102,6 +3127,10 @@ wrong predictions from named people who were reasoning sensibly, and numbers for
     it as a tree: the two `Value` overloads of `operator+` cost 6 ms to be rejected, the same with a
     false first conjunct in front of them, nothing once the rest sits in a requires-expression.
     Short-circuiting saves the evaluation; only the requires-expression saves the substitution. (§35)
+23. **Write the type, or write `auto`?** A class template's member pays for `auto` with every
+    specialization; a function template's local pays for a written type in every TU that includes
+    it. Both follow from where a type first has to be known. A red gate on an empty TU, traced to
+    `std::optional<std::uintmax_t>` in two lines. (§36, §37)
 
 **Blog-length cut:** §0 down to the 2.5.0-vs-master table as the hook, then §2 (metric choice,
 including the 0.69 and 0.97 correlations) and §6 (the `output_format` chase, ending on the
