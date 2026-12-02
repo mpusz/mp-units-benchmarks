@@ -1,7 +1,7 @@
 {
   "mp_units_version": "2.6",
-  "mp_units_sha": "9f863c0798f2034e59e99c370f96b7b9e7fb29ba",
-  "mp_units_describe": "9f863c0",
+  "mp_units_sha": "878d5d4a9aa194595e5e33a4f023590c0620b344",
+  "mp_units_describe": "878d5d4",
   "cxx": "clang++-23",
   "cxx_version": "Ubuntu clang version 23.1.6 (++20261116013850+5b10d2d74929-1~exp1~20261116133903.98)",
   "std": "c++23",
@@ -12,25 +12,25 @@
     "instantiations": {
       "named_constant": 71.08,
       "prefixed_unit": 2.27,
-      "named_unit": 45.53,
+      "named_unit": 45.33,
       "quantity_spec": 61.74
     },
     "constant evaluations": {
-      "named_constant": 191.0,
-      "prefixed_unit": 8.1,
-      "named_unit": 134.89,
-      "quantity_spec": 127.54
+      "named_constant": 189.92,
+      "prefixed_unit": 8.09,
+      "named_unit": 135.24,
+      "quantity_spec": 125.31
     },
     "constraint checks": {
-      "named_constant": 689.09,
-      "prefixed_unit": 19.09,
-      "named_unit": 808.3,
-      "quantity_spec": 910.06
+      "named_constant": 663.76,
+      "prefixed_unit": 19.36,
+      "named_unit": 835.32,
+      "quantity_spec": 894.89
     },
     "function declarations": {
       "named_constant": 42.51,
       "prefixed_unit": 0.08,
-      "named_unit": 24.62,
+      "named_unit": 25.13,
       "quantity_spec": 24.16
     },
     "emitted code (bytes)": {
@@ -42,10 +42,10 @@
   },
   "results": {
     "affine/custom_origins": {
-      "InstantiateClass": 5646,
-      "InstantiateFunction": 3744,
-      "EvaluateAsConstantExpr": 26385,
-      "CheckConstraintSatisfaction": 146822,
+      "InstantiateClass": 5641,
+      "InstantiateFunction": 3753,
+      "EvaluateAsConstantExpr": 26047,
+      "CheckConstraintSatisfaction": 144939,
       "census": {
         "quantity_spec": 61,
         "named_unit": 51,
@@ -56,15 +56,15 @@
       "object_bytes": 1296,
       "code_bytes": 84,
       "symbol_bytes": 1212,
-      "decls_total": 200848,
-      "function_decls": 8662,
+      "decls_total": 200960,
+      "function_decls": 8767,
       "twin": "include/cstdio+si+space_and_time"
     },
     "affine/temperature_points": {
-      "InstantiateClass": 6124,
-      "InstantiateFunction": 5371,
-      "EvaluateAsConstantExpr": 35400,
-      "CheckConstraintSatisfaction": 174119,
+      "InstantiateClass": 6012,
+      "InstantiateFunction": 5254,
+      "EvaluateAsConstantExpr": 34421,
+      "CheckConstraintSatisfaction": 166771,
       "census": {
         "quantity_spec": 31,
         "named_unit": 120,
@@ -75,15 +75,15 @@
       "object_bytes": 1672,
       "code_bytes": 150,
       "symbol_bytes": 1522,
-      "decls_total": 235399,
-      "function_decls": 10242,
+      "decls_total": 232860,
+      "function_decls": 10246,
       "twin": "include/cstdio+si+usc"
     },
     "constants/codata_expressions": {
-      "InstantiateClass": 8380,
-      "InstantiateFunction": 7791,
-      "EvaluateAsConstantExpr": 44739,
-      "CheckConstraintSatisfaction": 238715,
+      "InstantiateClass": 8387,
+      "InstantiateFunction": 7819,
+      "EvaluateAsConstantExpr": 44443,
+      "CheckConstraintSatisfaction": 237480,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -94,15 +94,15 @@
       "object_bytes": 2016,
       "code_bytes": 268,
       "symbol_bytes": 1748,
-      "decls_total": 296737,
-      "function_decls": 12662,
+      "decls_total": 298586,
+      "function_decls": 12790,
       "twin": "include/codata2022_essential+cstdio+numbers+si"
     },
     "control/core_only": {
-      "InstantiateClass": 1232,
-      "InstantiateFunction": 967,
-      "EvaluateAsConstantExpr": 5730,
-      "CheckConstraintSatisfaction": 49448,
+      "InstantiateClass": 1237,
+      "InstantiateFunction": 981,
+      "EvaluateAsConstantExpr": 5781,
+      "CheckConstraintSatisfaction": 51206,
       "census": {
         "quantity_spec": 1,
         "named_unit": 3,
@@ -111,14 +111,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 105761,
-      "function_decls": 5827
+      "decls_total": 107231,
+      "function_decls": 5941
     },
     "generic/custom_representation": {
-      "InstantiateClass": 7441,
-      "InstantiateFunction": 5070,
-      "EvaluateAsConstantExpr": 33017,
-      "CheckConstraintSatisfaction": 189073,
+      "InstantiateClass": 7448,
+      "InstantiateFunction": 5078,
+      "EvaluateAsConstantExpr": 32857,
+      "CheckConstraintSatisfaction": 188211,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -129,15 +129,15 @@
       "object_bytes": 1672,
       "code_bytes": 145,
       "symbol_bytes": 1527,
-      "decls_total": 233404,
-      "function_decls": 10056,
+      "decls_total": 234300,
+      "function_decls": 10164,
       "twin": "include/cstdio+mechanics+si+space_and_time"
     },
     "generic/dimensionless_and_angles": {
-      "InstantiateClass": 5744,
-      "InstantiateFunction": 4093,
-      "EvaluateAsConstantExpr": 28291,
-      "CheckConstraintSatisfaction": 153249,
+      "InstantiateClass": 5751,
+      "InstantiateFunction": 4099,
+      "EvaluateAsConstantExpr": 28151,
+      "CheckConstraintSatisfaction": 152964,
       "census": {
         "quantity_spec": 63,
         "named_unit": 56,
@@ -148,15 +148,15 @@
       "object_bytes": 1976,
       "code_bytes": 220,
       "symbol_bytes": 1756,
-      "decls_total": 209583,
-      "function_decls": 9156,
+      "decls_total": 210881,
+      "function_decls": 9262,
       "twin": "include/angular+cstdio+math+si+space_and_time"
     },
     "generic/generic_interfaces": {
-      "InstantiateClass": 6380,
-      "InstantiateFunction": 4495,
-      "EvaluateAsConstantExpr": 30640,
-      "CheckConstraintSatisfaction": 169398,
+      "InstantiateClass": 6387,
+      "InstantiateFunction": 4507,
+      "EvaluateAsConstantExpr": 30497,
+      "CheckConstraintSatisfaction": 168993,
       "census": {
         "quantity_spec": 61,
         "named_unit": 51,
@@ -167,15 +167,15 @@
       "object_bytes": 1592,
       "code_bytes": 125,
       "symbol_bytes": 1467,
-      "decls_total": 219347,
-      "function_decls": 9545,
+      "decls_total": 220599,
+      "function_decls": 9657,
       "twin": "include/cstdio+si+space_and_time-55c1"
     },
     "include/adopted_values+cassert+chrono+format+iostream+isq+math+numbers+si+string": {
-      "InstantiateClass": 14142,
-      "InstantiateFunction": 9316,
-      "EvaluateAsConstantExpr": 54991,
-      "CheckConstraintSatisfaction": 351894,
+      "InstantiateClass": 14145,
+      "InstantiateFunction": 9324,
+      "EvaluateAsConstantExpr": 54381,
+      "CheckConstraintSatisfaction": 348465,
       "census": {
         "quantity_spec": 288,
         "named_unit": 51,
@@ -186,14 +186,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 349228,
-      "function_decls": 14211
+      "decls_total": 348564,
+      "function_decls": 14319
     },
     "include/adopted_values+cstdio+mechanics+si": {
-      "InstantiateClass": 7384,
-      "InstantiateFunction": 4935,
-      "EvaluateAsConstantExpr": 31023,
-      "CheckConstraintSatisfaction": 179624,
+      "InstantiateClass": 7387,
+      "InstantiateFunction": 4943,
+      "EvaluateAsConstantExpr": 30800,
+      "CheckConstraintSatisfaction": 178837,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -204,14 +204,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 226622,
-      "function_decls": 9778
+      "decls_total": 227172,
+      "function_decls": 9886
     },
     "include/adopted_values+cstdio+si": {
-      "InstantiateClass": 5036,
-      "InstantiateFunction": 3172,
-      "EvaluateAsConstantExpr": 22716,
-      "CheckConstraintSatisfaction": 123226,
+      "InstantiateClass": 5039,
+      "InstantiateFunction": 3180,
+      "EvaluateAsConstantExpr": 22652,
+      "CheckConstraintSatisfaction": 123481,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -222,14 +222,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 182795,
-      "function_decls": 8030
+      "decls_total": 183850,
+      "function_decls": 8138
     },
     "include/algorithm+array+chrono+compare+concepts+cstddef+exception+format+framework+functional+hacks+initializer_list+iostream+iterator+limits+math+numbers+numeric+ostream+ranges+si+space_and_time+string+string_view+utility+vector+yard_pound": {
-      "InstantiateClass": 6054,
-      "InstantiateFunction": 4206,
-      "EvaluateAsConstantExpr": 28045,
-      "CheckConstraintSatisfaction": 158414,
+      "InstantiateClass": 6057,
+      "InstantiateFunction": 4214,
+      "EvaluateAsConstantExpr": 27945,
+      "CheckConstraintSatisfaction": 158416,
       "census": {
         "quantity_spec": 61,
         "named_unit": 71,
@@ -240,14 +240,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 218610,
-      "function_decls": 9409
+      "decls_total": 219544,
+      "function_decls": 9517
     },
     "include/angular+cstdio+math+si+space_and_time": {
-      "InstantiateClass": 5663,
-      "InstantiateFunction": 3660,
-      "EvaluateAsConstantExpr": 24927,
-      "CheckConstraintSatisfaction": 137905,
+      "InstantiateClass": 5666,
+      "InstantiateFunction": 3668,
+      "EvaluateAsConstantExpr": 24827,
+      "CheckConstraintSatisfaction": 137943,
       "census": {
         "quantity_spec": 63,
         "named_unit": 56,
@@ -258,14 +258,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 195648,
-      "function_decls": 8572
+      "decls_total": 196602,
+      "function_decls": 8680
     },
     "include/cartesian_vector+cstdio+mechanics+si+space_and_time": {
-      "InstantiateClass": 7331,
-      "InstantiateFunction": 4818,
-      "EvaluateAsConstantExpr": 30637,
-      "CheckConstraintSatisfaction": 178574,
+      "InstantiateClass": 7334,
+      "InstantiateFunction": 4826,
+      "EvaluateAsConstantExpr": 30410,
+      "CheckConstraintSatisfaction": 177798,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -276,14 +276,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 224860,
-      "function_decls": 9711
+      "decls_total": 225413,
+      "function_decls": 9819
     },
     "include/codata2022_essential+cstdio+numbers+si": {
-      "InstantiateClass": 6307,
-      "InstantiateFunction": 4838,
-      "EvaluateAsConstantExpr": 29165,
-      "CheckConstraintSatisfaction": 154018,
+      "InstantiateClass": 6310,
+      "InstantiateFunction": 4846,
+      "EvaluateAsConstantExpr": 29007,
+      "CheckConstraintSatisfaction": 153639,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -294,14 +294,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 217231,
-      "function_decls": 9625
+      "decls_total": 217928,
+      "function_decls": 9733
     },
     "include/complex+cstdio+electromagnetism+si": {
-      "InstantiateClass": 9048,
-      "InstantiateFunction": 5809,
-      "EvaluateAsConstantExpr": 36066,
-      "CheckConstraintSatisfaction": 220381,
+      "InstantiateClass": 9051,
+      "InstantiateFunction": 5817,
+      "EvaluateAsConstantExpr": 35823,
+      "CheckConstraintSatisfaction": 219552,
       "census": {
         "quantity_spec": 135,
         "named_unit": 51,
@@ -312,14 +312,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 251450,
-      "function_decls": 10685
+      "decls_total": 251981,
+      "function_decls": 10793
     },
     "include/cstdint+cstdio+si+usc": {
-      "InstantiateClass": 5798,
-      "InstantiateFunction": 4306,
-      "EvaluateAsConstantExpr": 27835,
-      "CheckConstraintSatisfaction": 143266,
+      "InstantiateClass": 5801,
+      "InstantiateFunction": 4314,
+      "EvaluateAsConstantExpr": 27794,
+      "CheckConstraintSatisfaction": 143527,
       "census": {
         "quantity_spec": 31,
         "named_unit": 120,
@@ -330,8 +330,8 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 208249,
-      "function_decls": 9174
+      "decls_total": 209340,
+      "function_decls": 9282
     },
     "include/cstdio": {
       "InstantiateClass": 0,
@@ -346,10 +346,10 @@
       "function_decls": 122
     },
     "include/cstdio+electromagnetism+math+si+space_and_time": {
-      "InstantiateClass": 9040,
-      "InstantiateFunction": 5809,
-      "EvaluateAsConstantExpr": 35898,
-      "CheckConstraintSatisfaction": 220311,
+      "InstantiateClass": 9043,
+      "InstantiateFunction": 5817,
+      "EvaluateAsConstantExpr": 35655,
+      "CheckConstraintSatisfaction": 219481,
       "census": {
         "quantity_spec": 135,
         "named_unit": 51,
@@ -360,14 +360,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 252114,
-      "function_decls": 10711
+      "decls_total": 252648,
+      "function_decls": 10819
     },
     "include/cstdio+format+output_workload": {
-      "InstantiateClass": 5358,
-      "InstantiateFunction": 3544,
-      "EvaluateAsConstantExpr": 25280,
-      "CheckConstraintSatisfaction": 140495,
+      "InstantiateClass": 5361,
+      "InstantiateFunction": 3552,
+      "EvaluateAsConstantExpr": 25183,
+      "CheckConstraintSatisfaction": 140564,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -378,14 +378,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 196449,
-      "function_decls": 8467
+      "decls_total": 197676,
+      "function_decls": 8575
     },
     "include/cstdio+math+mechanics+si+space_and_time": {
-      "InstantiateClass": 7325,
-      "InstantiateFunction": 4818,
-      "EvaluateAsConstantExpr": 30544,
-      "CheckConstraintSatisfaction": 178391,
+      "InstantiateClass": 7328,
+      "InstantiateFunction": 4826,
+      "EvaluateAsConstantExpr": 30325,
+      "CheckConstraintSatisfaction": 177628,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -396,14 +396,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 225006,
-      "function_decls": 9703
+      "decls_total": 225574,
+      "function_decls": 9811
     },
     "include/cstdio+mechanics+si+space_and_time": {
-      "InstantiateClass": 7327,
-      "InstantiateFunction": 4818,
-      "EvaluateAsConstantExpr": 30594,
-      "CheckConstraintSatisfaction": 178291,
+      "InstantiateClass": 7330,
+      "InstantiateFunction": 4826,
+      "EvaluateAsConstantExpr": 30375,
+      "CheckConstraintSatisfaction": 177529,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -414,14 +414,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 224304,
-      "function_decls": 9676
+      "decls_total": 224869,
+      "function_decls": 9784
     },
     "include/cstdio+mechanics+si+space_and_time-326f": {
-      "InstantiateClass": 7327,
-      "InstantiateFunction": 4818,
-      "EvaluateAsConstantExpr": 30594,
-      "CheckConstraintSatisfaction": 178291,
+      "InstantiateClass": 7330,
+      "InstantiateFunction": 4826,
+      "EvaluateAsConstantExpr": 30375,
+      "CheckConstraintSatisfaction": 177529,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -432,14 +432,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 224304,
-      "function_decls": 9676
+      "decls_total": 224869,
+      "function_decls": 9784
     },
     "include/cstdio+mechanics+si+space_and_time-bd8c": {
-      "InstantiateClass": 7327,
-      "InstantiateFunction": 4818,
-      "EvaluateAsConstantExpr": 30594,
-      "CheckConstraintSatisfaction": 178291,
+      "InstantiateClass": 7330,
+      "InstantiateFunction": 4826,
+      "EvaluateAsConstantExpr": 30375,
+      "CheckConstraintSatisfaction": 177529,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -450,14 +450,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 224304,
-      "function_decls": 9676
+      "decls_total": 224869,
+      "function_decls": 9784
     },
     "include/cstdio+output_workload": {
-      "InstantiateClass": 5358,
-      "InstantiateFunction": 3544,
-      "EvaluateAsConstantExpr": 25280,
-      "CheckConstraintSatisfaction": 140505,
+      "InstantiateClass": 5361,
+      "InstantiateFunction": 3552,
+      "EvaluateAsConstantExpr": 25183,
+      "CheckConstraintSatisfaction": 140574,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -468,14 +468,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 196449,
-      "function_decls": 8467
+      "decls_total": 197676,
+      "function_decls": 8575
     },
     "include/cstdio+scaling_workload+utility": {
-      "InstantiateClass": 7656,
-      "InstantiateFunction": 5397,
-      "EvaluateAsConstantExpr": 34019,
-      "CheckConstraintSatisfaction": 197374,
+      "InstantiateClass": 7663,
+      "InstantiateFunction": 5408,
+      "EvaluateAsConstantExpr": 33761,
+      "CheckConstraintSatisfaction": 196296,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -486,14 +486,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 240917,
-      "function_decls": 10432
+      "decls_total": 241728,
+      "function_decls": 10543
     },
     "include/cstdio+si": {
-      "InstantiateClass": 4979,
-      "InstantiateFunction": 3055,
-      "EvaluateAsConstantExpr": 22287,
-      "CheckConstraintSatisfaction": 121893,
+      "InstantiateClass": 4982,
+      "InstantiateFunction": 3063,
+      "EvaluateAsConstantExpr": 22227,
+      "CheckConstraintSatisfaction": 122173,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -504,14 +504,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 180477,
-      "function_decls": 7928
+      "decls_total": 181547,
+      "function_decls": 8036
     },
     "include/cstdio+si+space_and_time": {
-      "InstantiateClass": 5579,
-      "InstantiateFunction": 3569,
-      "EvaluateAsConstantExpr": 24563,
-      "CheckConstraintSatisfaction": 135911,
+      "InstantiateClass": 5582,
+      "InstantiateFunction": 3577,
+      "EvaluateAsConstantExpr": 24461,
+      "CheckConstraintSatisfaction": 135950,
       "census": {
         "quantity_spec": 61,
         "named_unit": 51,
@@ -522,14 +522,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 192619,
-      "function_decls": 8448
+      "decls_total": 193570,
+      "function_decls": 8556
     },
     "include/cstdio+si+space_and_time-55c1": {
-      "InstantiateClass": 5579,
-      "InstantiateFunction": 3569,
-      "EvaluateAsConstantExpr": 24563,
-      "CheckConstraintSatisfaction": 135911,
+      "InstantiateClass": 5582,
+      "InstantiateFunction": 3577,
+      "EvaluateAsConstantExpr": 24461,
+      "CheckConstraintSatisfaction": 135950,
       "census": {
         "quantity_spec": 61,
         "named_unit": 51,
@@ -540,14 +540,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 192619,
-      "function_decls": 8448
+      "decls_total": 193570,
+      "function_decls": 8556
     },
     "include/cstdio+si+usc": {
-      "InstantiateClass": 5798,
-      "InstantiateFunction": 4306,
-      "EvaluateAsConstantExpr": 27835,
-      "CheckConstraintSatisfaction": 143266,
+      "InstantiateClass": 5801,
+      "InstantiateFunction": 4314,
+      "EvaluateAsConstantExpr": 27794,
+      "CheckConstraintSatisfaction": 143527,
       "census": {
         "quantity_spec": 31,
         "named_unit": 120,
@@ -558,14 +558,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 208249,
-      "function_decls": 9174
+      "decls_total": 209340,
+      "function_decls": 9282
     },
     "include/cstdio+si+usc-e6c4": {
-      "InstantiateClass": 5798,
-      "InstantiateFunction": 4306,
-      "EvaluateAsConstantExpr": 27835,
-      "CheckConstraintSatisfaction": 143266,
+      "InstantiateClass": 5801,
+      "InstantiateFunction": 4314,
+      "EvaluateAsConstantExpr": 27794,
+      "CheckConstraintSatisfaction": 143527,
       "census": {
         "quantity_spec": 31,
         "named_unit": 120,
@@ -576,14 +576,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 208249,
-      "function_decls": 9174
+      "decls_total": 209340,
+      "function_decls": 9282
     },
     "include/cstdio+spec_workload": {
-      "InstantiateClass": 1241,
-      "InstantiateFunction": 989,
-      "EvaluateAsConstantExpr": 5882,
-      "CheckConstraintSatisfaction": 48533,
+      "InstantiateClass": 1245,
+      "InstantiateFunction": 1003,
+      "EvaluateAsConstantExpr": 5932,
+      "CheckConstraintSatisfaction": 50157,
       "census": {
         "quantity_spec": 8,
         "named_unit": 3,
@@ -592,14 +592,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 103044,
-      "function_decls": 5757
+      "decls_total": 104201,
+      "function_decls": 5850
     },
     "include/cstdio+typed_workload": {
-      "InstantiateClass": 5587,
-      "InstantiateFunction": 3628,
-      "EvaluateAsConstantExpr": 24713,
-      "CheckConstraintSatisfaction": 136837,
+      "InstantiateClass": 5590,
+      "InstantiateFunction": 3636,
+      "EvaluateAsConstantExpr": 24611,
+      "CheckConstraintSatisfaction": 136876,
       "census": {
         "quantity_spec": 61,
         "named_unit": 51,
@@ -610,14 +610,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 194153,
-      "function_decls": 8632
+      "decls_total": 195104,
+      "function_decls": 8740
     },
     "include/define_workload": {
-      "InstantiateClass": 5579,
-      "InstantiateFunction": 3569,
-      "EvaluateAsConstantExpr": 24563,
-      "CheckConstraintSatisfaction": 135911,
+      "InstantiateClass": 5582,
+      "InstantiateFunction": 3577,
+      "EvaluateAsConstantExpr": 24461,
+      "CheckConstraintSatisfaction": 135950,
       "census": {
         "quantity_spec": 61,
         "named_unit": 51,
@@ -628,14 +628,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 192622,
-      "function_decls": 8449
+      "decls_total": 193573,
+      "function_decls": 8557
     },
     "include/format+output_workload+print": {
-      "InstantiateClass": 5413,
-      "InstantiateFunction": 3578,
-      "EvaluateAsConstantExpr": 25861,
-      "CheckConstraintSatisfaction": 143075,
+      "InstantiateClass": 5416,
+      "InstantiateFunction": 3586,
+      "EvaluateAsConstantExpr": 25764,
+      "CheckConstraintSatisfaction": 143144,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -646,14 +646,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 198023,
-      "function_decls": 8551
+      "decls_total": 199250,
+      "function_decls": 8659
     },
     "include/iostream+ostream+output_workload": {
-      "InstantiateClass": 5482,
-      "InstantiateFunction": 3649,
-      "EvaluateAsConstantExpr": 26649,
-      "CheckConstraintSatisfaction": 150613,
+      "InstantiateClass": 5485,
+      "InstantiateFunction": 3657,
+      "EvaluateAsConstantExpr": 26552,
+      "CheckConstraintSatisfaction": 150682,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -664,14 +664,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 200372,
-      "function_decls": 8626
+      "decls_total": 201599,
+      "function_decls": 8734
     },
     "include/output_workload+print": {
-      "InstantiateClass": 5413,
-      "InstantiateFunction": 3578,
-      "EvaluateAsConstantExpr": 25861,
-      "CheckConstraintSatisfaction": 143075,
+      "InstantiateClass": 5416,
+      "InstantiateFunction": 3586,
+      "EvaluateAsConstantExpr": 25764,
+      "CheckConstraintSatisfaction": 143144,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -682,14 +682,14 @@
       "object_bytes": 1000,
       "code_bytes": 51,
       "symbol_bytes": 949,
-      "decls_total": 198023,
-      "function_decls": 8551
+      "decls_total": 199250,
+      "function_decls": 8659
     },
     "isq/complex_quantities": {
-      "InstantiateClass": 9496,
-      "InstantiateFunction": 6250,
-      "EvaluateAsConstantExpr": 39303,
-      "CheckConstraintSatisfaction": 241599,
+      "InstantiateClass": 9499,
+      "InstantiateFunction": 6258,
+      "EvaluateAsConstantExpr": 39078,
+      "CheckConstraintSatisfaction": 240605,
       "census": {
         "quantity_spec": 136,
         "named_unit": 51,
@@ -700,15 +700,15 @@
       "object_bytes": 2120,
       "code_bytes": 361,
       "symbol_bytes": 1759,
-      "decls_total": 265050,
-      "function_decls": 11252,
+      "decls_total": 265668,
+      "function_decls": 11360,
       "twin": "include/complex+cstdio+electromagnetism+si"
     },
     "isq/custom_hierarchy": {
-      "InstantiateClass": 7715,
-      "InstantiateFunction": 5411,
-      "EvaluateAsConstantExpr": 34016,
-      "CheckConstraintSatisfaction": 195190,
+      "InstantiateClass": 7722,
+      "InstantiateFunction": 5422,
+      "EvaluateAsConstantExpr": 33779,
+      "CheckConstraintSatisfaction": 194299,
       "census": {
         "quantity_spec": 112,
         "named_unit": 51,
@@ -719,15 +719,15 @@
       "object_bytes": 1512,
       "code_bytes": 106,
       "symbol_bytes": 1406,
-      "decls_total": 241122,
-      "function_decls": 10400,
+      "decls_total": 242040,
+      "function_decls": 10511,
       "twin": "include/cstdio+mechanics+si+space_and_time-326f"
     },
     "isq/derived_spec_conversions": {
-      "InstantiateClass": 8004,
-      "InstantiateFunction": 5996,
-      "EvaluateAsConstantExpr": 37146,
-      "CheckConstraintSatisfaction": 212224,
+      "InstantiateClass": 8007,
+      "InstantiateFunction": 6004,
+      "EvaluateAsConstantExpr": 36875,
+      "CheckConstraintSatisfaction": 210885,
       "census": {
         "quantity_spec": 109,
         "named_unit": 51,
@@ -738,15 +738,15 @@
       "object_bytes": 1832,
       "code_bytes": 188,
       "symbol_bytes": 1644,
-      "decls_total": 257960,
-      "function_decls": 11137,
+      "decls_total": 259036,
+      "function_decls": 11245,
       "twin": "include/cstdio+mechanics+si+space_and_time-326f"
     },
     "isq/fractional_exponents": {
-      "InstantiateClass": 9777,
-      "InstantiateFunction": 6458,
-      "EvaluateAsConstantExpr": 39479,
-      "CheckConstraintSatisfaction": 245305,
+      "InstantiateClass": 9780,
+      "InstantiateFunction": 6467,
+      "EvaluateAsConstantExpr": 39228,
+      "CheckConstraintSatisfaction": 244452,
       "census": {
         "quantity_spec": 135,
         "named_unit": 51,
@@ -757,15 +757,15 @@
       "object_bytes": 1664,
       "code_bytes": 139,
       "symbol_bytes": 1525,
-      "decls_total": 271776,
-      "function_decls": 11370,
+      "decls_total": 272597,
+      "function_decls": 11479,
       "twin": "include/cstdio+electromagnetism+math+si+space_and_time"
     },
     "isq/hierarchy_conversions": {
-      "InstantiateClass": 7571,
-      "InstantiateFunction": 5427,
-      "EvaluateAsConstantExpr": 34625,
-      "CheckConstraintSatisfaction": 195329,
+      "InstantiateClass": 7578,
+      "InstantiateFunction": 5433,
+      "EvaluateAsConstantExpr": 34410,
+      "CheckConstraintSatisfaction": 194600,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -776,15 +776,15 @@
       "object_bytes": 1600,
       "code_bytes": 133,
       "symbol_bytes": 1467,
-      "decls_total": 242206,
-      "function_decls": 10463,
+      "decls_total": 243284,
+      "function_decls": 10569,
       "twin": "include/cstdio+mechanics+si+space_and_time-326f"
     },
     "isq/kind_conversions": {
-      "InstantiateClass": 7449,
-      "InstantiateFunction": 5183,
-      "EvaluateAsConstantExpr": 33385,
-      "CheckConstraintSatisfaction": 188734,
+      "InstantiateClass": 7457,
+      "InstantiateFunction": 5191,
+      "EvaluateAsConstantExpr": 33143,
+      "CheckConstraintSatisfaction": 187853,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -795,15 +795,15 @@
       "object_bytes": 1824,
       "code_bytes": 182,
       "symbol_bytes": 1642,
-      "decls_total": 236581,
-      "function_decls": 10168,
+      "decls_total": 237545,
+      "function_decls": 10276,
       "twin": "include/cstdio+mechanics+si+space_and_time-326f"
     },
     "isq/kind_safe_interfaces": {
-      "InstantiateClass": 7874,
-      "InstantiateFunction": 5661,
-      "EvaluateAsConstantExpr": 34914,
-      "CheckConstraintSatisfaction": 202619,
+      "InstantiateClass": 7881,
+      "InstantiateFunction": 5669,
+      "EvaluateAsConstantExpr": 34658,
+      "CheckConstraintSatisfaction": 201608,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -814,15 +814,15 @@
       "object_bytes": 1448,
       "code_bytes": 87,
       "symbol_bytes": 1361,
-      "decls_total": 245952,
-      "function_decls": 10690,
+      "decls_total": 246708,
+      "function_decls": 10798,
       "twin": "include/cstdio+math+mechanics+si+space_and_time"
     },
     "isq/overload_sets": {
-      "InstantiateClass": 8599,
-      "InstantiateFunction": 8726,
-      "EvaluateAsConstantExpr": 54797,
-      "CheckConstraintSatisfaction": 281802,
+      "InstantiateClass": 8718,
+      "InstantiateFunction": 8901,
+      "EvaluateAsConstantExpr": 56043,
+      "CheckConstraintSatisfaction": 288153,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -833,15 +833,15 @@
       "object_bytes": 1296,
       "code_bytes": 84,
       "symbol_bytes": 1212,
-      "decls_total": 342283,
-      "function_decls": 14303,
+      "decls_total": 352204,
+      "function_decls": 14639,
       "twin": "include/cstdio+mechanics+si+space_and_time-326f"
     },
     "isq/vector_quantities": {
-      "InstantiateClass": 7584,
-      "InstantiateFunction": 5208,
-      "EvaluateAsConstantExpr": 33645,
-      "CheckConstraintSatisfaction": 193889,
+      "InstantiateClass": 7587,
+      "InstantiateFunction": 5216,
+      "EvaluateAsConstantExpr": 33431,
+      "CheckConstraintSatisfaction": 192953,
       "census": {
         "quantity_spec": 109,
         "named_unit": 51,
@@ -852,15 +852,15 @@
       "object_bytes": 2144,
       "code_bytes": 314,
       "symbol_bytes": 1830,
-      "decls_total": 236356,
-      "function_decls": 10220,
+      "decls_total": 237067,
+      "function_decls": 10328,
       "twin": "include/cartesian_vector+cstdio+mechanics+si+space_and_time"
     },
     "parity/kinetic_energy": {
-      "InstantiateClass": 5285,
-      "InstantiateFunction": 3512,
-      "EvaluateAsConstantExpr": 24781,
-      "CheckConstraintSatisfaction": 136857,
+      "InstantiateClass": 5292,
+      "InstantiateFunction": 3520,
+      "EvaluateAsConstantExpr": 24699,
+      "CheckConstraintSatisfaction": 136954,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -871,15 +871,15 @@
       "object_bytes": 1440,
       "code_bytes": 89,
       "symbol_bytes": 1351,
-      "decls_total": 192629,
-      "function_decls": 8425,
+      "decls_total": 193848,
+      "function_decls": 8533,
       "twin": "include/cstdio+si"
     },
     "parity/unit_conversions": {
-      "InstantiateClass": 5886,
-      "InstantiateFunction": 4884,
-      "EvaluateAsConstantExpr": 31150,
-      "CheckConstraintSatisfaction": 153727,
+      "InstantiateClass": 5893,
+      "InstantiateFunction": 4899,
+      "EvaluateAsConstantExpr": 31092,
+      "CheckConstraintSatisfaction": 153948,
       "census": {
         "quantity_spec": 31,
         "named_unit": 120,
@@ -890,15 +890,15 @@
       "object_bytes": 1984,
       "code_bytes": 228,
       "symbol_bytes": 1756,
-      "decls_total": 220561,
-      "function_decls": 9795,
+      "decls_total": 222123,
+      "function_decls": 9910,
       "twin": "include/cstdio+si+usc-e6c4"
     },
     "parity/value_conversions": {
-      "InstantiateClass": 5948,
-      "InstantiateFunction": 4644,
-      "EvaluateAsConstantExpr": 31310,
-      "CheckConstraintSatisfaction": 154953,
+      "InstantiateClass": 5956,
+      "InstantiateFunction": 4662,
+      "EvaluateAsConstantExpr": 31323,
+      "CheckConstraintSatisfaction": 155186,
       "census": {
         "quantity_spec": 31,
         "named_unit": 120,
@@ -909,15 +909,15 @@
       "object_bytes": 1704,
       "code_bytes": 179,
       "symbol_bytes": 1525,
-      "decls_total": 219235,
-      "function_decls": 9542,
+      "decls_total": 220903,
+      "function_decls": 9660,
       "twin": "include/cstdint+cstdio+si+usc"
     },
     "real_life/glide_computer": {
-      "InstantiateClass": 8630,
-      "InstantiateFunction": 8358,
-      "EvaluateAsConstantExpr": 62186,
-      "CheckConstraintSatisfaction": 314644,
+      "InstantiateClass": 8661,
+      "InstantiateFunction": 8386,
+      "EvaluateAsConstantExpr": 62062,
+      "CheckConstraintSatisfaction": 313940,
       "census": {
         "quantity_spec": 63,
         "named_unit": 71,
@@ -925,18 +925,18 @@
         "prefixed_unit": 674,
         "point_origin": 11
       },
-      "object_bytes": 613000,
-      "code_bytes": 192234,
-      "symbol_bytes": 420766,
-      "decls_total": 345042,
-      "function_decls": 14335,
+      "object_bytes": 613088,
+      "code_bytes": 192258,
+      "symbol_bytes": 420830,
+      "decls_total": 347325,
+      "function_decls": 14462,
       "twin": "include/algorithm+array+chrono+compare+concepts+cstddef+exception+format+framework+functional+hacks+initializer_list+iostream+iterator+limits+math+numbers+numeric+ostream+ranges+si+space_and_time+string+string_view+utility+vector+yard_pound"
     },
     "real_life/storage_tank": {
-      "InstantiateClass": 16230,
-      "InstantiateFunction": 12564,
-      "EvaluateAsConstantExpr": 76767,
-      "CheckConstraintSatisfaction": 459001,
+      "InstantiateClass": 16237,
+      "InstantiateFunction": 12571,
+      "EvaluateAsConstantExpr": 76045,
+      "CheckConstraintSatisfaction": 454705,
       "census": {
         "quantity_spec": 289,
         "named_unit": 51,
@@ -944,18 +944,18 @@
         "prefixed_unit": 673,
         "point_origin": 3
       },
-      "object_bytes": 591592,
-      "code_bytes": 181116,
-      "symbol_bytes": 410476,
-      "decls_total": 438091,
-      "function_decls": 17926,
+      "object_bytes": 591664,
+      "code_bytes": 181132,
+      "symbol_bytes": 410532,
+      "decls_total": 438205,
+      "function_decls": 18033,
       "twin": "include/adopted_values+cassert+chrono+format+iostream+isq+math+numbers+si+string"
     },
     "safety/affine_quantities": {
       "InstantiateClass": 8263,
-      "InstantiateFunction": 6402,
-      "EvaluateAsConstantExpr": 40109,
-      "CheckConstraintSatisfaction": 226159,
+      "InstantiateFunction": 6389,
+      "EvaluateAsConstantExpr": 39558,
+      "CheckConstraintSatisfaction": 222816,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -966,8 +966,8 @@
       "object_bytes": 1952,
       "code_bytes": 214,
       "symbol_bytes": 1738,
-      "decls_total": 271874,
-      "function_decls": 11582,
+      "decls_total": 272168,
+      "function_decls": 11666,
       "twin": "include/adopted_values+cstdio+mechanics+si"
     },
     "safety/raw_doubles": {
@@ -984,10 +984,10 @@
       "twin": "include/cstdio"
     },
     "safety/simple_quantities": {
-      "InstantiateClass": 5554,
-      "InstantiateFunction": 4037,
-      "EvaluateAsConstantExpr": 27813,
-      "CheckConstraintSatisfaction": 151492,
+      "InstantiateClass": 5561,
+      "InstantiateFunction": 4048,
+      "EvaluateAsConstantExpr": 27688,
+      "CheckConstraintSatisfaction": 151288,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -998,15 +998,15 @@
       "object_bytes": 1952,
       "code_bytes": 214,
       "symbol_bytes": 1738,
-      "decls_total": 206844,
-      "function_decls": 8959,
+      "decls_total": 208231,
+      "function_decls": 9070,
       "twin": "include/adopted_values+cstdio+si"
     },
     "safety/typed_quantities": {
-      "InstantiateClass": 8230,
-      "InstantiateFunction": 6256,
-      "EvaluateAsConstantExpr": 38784,
-      "CheckConstraintSatisfaction": 219882,
+      "InstantiateClass": 8238,
+      "InstantiateFunction": 6267,
+      "EvaluateAsConstantExpr": 38497,
+      "CheckConstraintSatisfaction": 218635,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -1017,15 +1017,15 @@
       "object_bytes": 1952,
       "code_bytes": 214,
       "symbol_bytes": 1738,
-      "decls_total": 265889,
-      "function_decls": 11414,
+      "decls_total": 267065,
+      "function_decls": 11525,
       "twin": "include/adopted_values+cstdio+mechanics+si"
     },
     "scaling/broad_016": {
-      "InstantiateClass": 8312,
-      "InstantiateFunction": 6389,
-      "EvaluateAsConstantExpr": 44828,
-      "CheckConstraintSatisfaction": 248847,
+      "InstantiateClass": 8319,
+      "InstantiateFunction": 6400,
+      "EvaluateAsConstantExpr": 44510,
+      "CheckConstraintSatisfaction": 247096,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -1036,15 +1036,15 @@
       "object_bytes": 1432,
       "code_bytes": 87,
       "symbol_bytes": 1345,
-      "decls_total": 279837,
-      "function_decls": 11405,
+      "decls_total": 281308,
+      "function_decls": 11516,
       "twin": "include/cstdio+scaling_workload+utility"
     },
     "scaling/broad_064": {
-      "InstantiateClass": 9551,
-      "InstantiateFunction": 8075,
-      "EvaluateAsConstantExpr": 61228,
-      "CheckConstraintSatisfaction": 340154,
+      "InstantiateClass": 9558,
+      "InstantiateFunction": 8086,
+      "EvaluateAsConstantExpr": 60826,
+      "CheckConstraintSatisfaction": 337182,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -1055,15 +1055,15 @@
       "object_bytes": 1432,
       "code_bytes": 87,
       "symbol_bytes": 1345,
-      "decls_total": 340345,
-      "function_decls": 13018,
+      "decls_total": 342761,
+      "function_decls": 13129,
       "twin": "include/cstdio+scaling_workload+utility"
     },
     "scaling/broad_256": {
-      "InstantiateClass": 19198,
-      "InstantiateFunction": 21496,
-      "EvaluateAsConstantExpr": 200955,
-      "CheckConstraintSatisfaction": 1013223,
+      "InstantiateClass": 19205,
+      "InstantiateFunction": 21507,
+      "EvaluateAsConstantExpr": 199785,
+      "CheckConstraintSatisfaction": 1001803,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -1074,15 +1074,15 @@
       "object_bytes": 1432,
       "code_bytes": 87,
       "symbol_bytes": 1345,
-      "decls_total": 860605,
-      "function_decls": 26029,
+      "decls_total": 871661,
+      "function_decls": 26140,
       "twin": "include/cstdio+scaling_workload+utility"
     },
     "scaling/define_constants_016": {
-      "InstantiateClass": 5735,
-      "InstantiateFunction": 3913,
-      "EvaluateAsConstantExpr": 25844,
-      "CheckConstraintSatisfaction": 139722,
+      "InstantiateClass": 5738,
+      "InstantiateFunction": 3921,
+      "EvaluateAsConstantExpr": 25758,
+      "CheckConstraintSatisfaction": 139761,
       "census": {
         "quantity_spec": 61,
         "named_unit": 51,
@@ -1093,15 +1093,15 @@
       "object_bytes": 1016,
       "code_bytes": 51,
       "symbol_bytes": 965,
-      "decls_total": 199141,
-      "function_decls": 8778,
+      "decls_total": 200092,
+      "function_decls": 8886,
       "twin": "include/define_workload"
     },
     "scaling/define_constants_064": {
-      "InstantiateClass": 6163,
-      "InstantiateFunction": 4835,
-      "EvaluateAsConstantExpr": 29450,
-      "CheckConstraintSatisfaction": 150361,
+      "InstantiateClass": 6166,
+      "InstantiateFunction": 4843,
+      "EvaluateAsConstantExpr": 29412,
+      "CheckConstraintSatisfaction": 150400,
       "census": {
         "quantity_spec": 61,
         "named_unit": 51,
@@ -1112,15 +1112,15 @@
       "object_bytes": 1016,
       "code_bytes": 51,
       "symbol_bytes": 965,
-      "decls_total": 217046,
-      "function_decls": 9662,
+      "decls_total": 217997,
+      "function_decls": 9770,
       "twin": "include/define_workload"
     },
     "scaling/define_constants_256": {
-      "InstantiateClass": 7900,
-      "InstantiateFunction": 8599,
-      "EvaluateAsConstantExpr": 44446,
-      "CheckConstraintSatisfaction": 193478,
+      "InstantiateClass": 7903,
+      "InstantiateFunction": 8607,
+      "EvaluateAsConstantExpr": 44600,
+      "CheckConstraintSatisfaction": 193517,
       "census": {
         "quantity_spec": 61,
         "named_unit": 51,
@@ -1131,15 +1131,15 @@
       "object_bytes": 1016,
       "code_bytes": 51,
       "symbol_bytes": 965,
-      "decls_total": 290300,
-      "function_decls": 13263,
+      "decls_total": 291251,
+      "function_decls": 13371,
       "twin": "include/define_workload"
     },
     "scaling/define_specs_016": {
-      "InstantiateClass": 5579,
-      "InstantiateFunction": 3569,
-      "EvaluateAsConstantExpr": 24579,
-      "CheckConstraintSatisfaction": 135927,
+      "InstantiateClass": 5582,
+      "InstantiateFunction": 3577,
+      "EvaluateAsConstantExpr": 24477,
+      "CheckConstraintSatisfaction": 135966,
       "census": {
         "quantity_spec": 61,
         "named_unit": 51,
@@ -1150,15 +1150,15 @@
       "object_bytes": 1008,
       "code_bytes": 51,
       "symbol_bytes": 957,
-      "decls_total": 192767,
-      "function_decls": 8449,
+      "decls_total": 193718,
+      "function_decls": 8557,
       "twin": "include/define_workload"
     },
     "scaling/define_specs_064": {
-      "InstantiateClass": 5579,
-      "InstantiateFunction": 3569,
-      "EvaluateAsConstantExpr": 24627,
-      "CheckConstraintSatisfaction": 135975,
+      "InstantiateClass": 5582,
+      "InstantiateFunction": 3577,
+      "EvaluateAsConstantExpr": 24525,
+      "CheckConstraintSatisfaction": 136014,
       "census": {
         "quantity_spec": 61,
         "named_unit": 51,
@@ -1169,15 +1169,15 @@
       "object_bytes": 1008,
       "code_bytes": 51,
       "symbol_bytes": 957,
-      "decls_total": 193199,
-      "function_decls": 8449,
+      "decls_total": 194150,
+      "function_decls": 8557,
       "twin": "include/define_workload"
     },
     "scaling/define_specs_256": {
-      "InstantiateClass": 5579,
-      "InstantiateFunction": 3569,
-      "EvaluateAsConstantExpr": 24819,
-      "CheckConstraintSatisfaction": 136167,
+      "InstantiateClass": 5582,
+      "InstantiateFunction": 3577,
+      "EvaluateAsConstantExpr": 24717,
+      "CheckConstraintSatisfaction": 136206,
       "census": {
         "quantity_spec": 61,
         "named_unit": 51,
@@ -1188,15 +1188,15 @@
       "object_bytes": 1008,
       "code_bytes": 51,
       "symbol_bytes": 957,
-      "decls_total": 194927,
-      "function_decls": 8449,
+      "decls_total": 195878,
+      "function_decls": 8557,
       "twin": "include/define_workload"
     },
     "scaling/define_units_016": {
-      "InstantiateClass": 5595,
-      "InstantiateFunction": 3569,
-      "EvaluateAsConstantExpr": 24634,
-      "CheckConstraintSatisfaction": 136016,
+      "InstantiateClass": 5598,
+      "InstantiateFunction": 3577,
+      "EvaluateAsConstantExpr": 24532,
+      "CheckConstraintSatisfaction": 136055,
       "census": {
         "quantity_spec": 61,
         "named_unit": 67,
@@ -1207,15 +1207,15 @@
       "object_bytes": 1008,
       "code_bytes": 51,
       "symbol_bytes": 957,
-      "decls_total": 193131,
-      "function_decls": 8449,
+      "decls_total": 194082,
+      "function_decls": 8557,
       "twin": "include/define_workload"
     },
     "scaling/define_units_064": {
-      "InstantiateClass": 5643,
-      "InstantiateFunction": 3569,
-      "EvaluateAsConstantExpr": 24826,
-      "CheckConstraintSatisfaction": 136304,
+      "InstantiateClass": 5646,
+      "InstantiateFunction": 3577,
+      "EvaluateAsConstantExpr": 24724,
+      "CheckConstraintSatisfaction": 136343,
       "census": {
         "quantity_spec": 61,
         "named_unit": 115,
@@ -1226,15 +1226,15 @@
       "object_bytes": 1008,
       "code_bytes": 51,
       "symbol_bytes": 957,
-      "decls_total": 194619,
-      "function_decls": 8449,
+      "decls_total": 195570,
+      "function_decls": 8557,
       "twin": "include/define_workload"
     },
     "scaling/define_units_256": {
-      "InstantiateClass": 5835,
-      "InstantiateFunction": 3569,
-      "EvaluateAsConstantExpr": 25594,
-      "CheckConstraintSatisfaction": 137456,
+      "InstantiateClass": 5838,
+      "InstantiateFunction": 3577,
+      "EvaluateAsConstantExpr": 25492,
+      "CheckConstraintSatisfaction": 137495,
       "census": {
         "quantity_spec": 61,
         "named_unit": 307,
@@ -1245,15 +1245,15 @@
       "object_bytes": 1008,
       "code_bytes": 51,
       "symbol_bytes": 957,
-      "decls_total": 200571,
-      "function_decls": 8449,
+      "decls_total": 201522,
+      "function_decls": 8557,
       "twin": "include/define_workload"
     },
     "scaling/narrow_016": {
-      "InstantiateClass": 7674,
-      "InstantiateFunction": 5430,
-      "EvaluateAsConstantExpr": 34279,
-      "CheckConstraintSatisfaction": 197824,
+      "InstantiateClass": 7681,
+      "InstantiateFunction": 5441,
+      "EvaluateAsConstantExpr": 34021,
+      "CheckConstraintSatisfaction": 196746,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -1264,15 +1264,15 @@
       "object_bytes": 1440,
       "code_bytes": 87,
       "symbol_bytes": 1353,
-      "decls_total": 241342,
-      "function_decls": 10449,
+      "decls_total": 242153,
+      "function_decls": 10560,
       "twin": "include/cstdio+scaling_workload+utility"
     },
     "scaling/narrow_064": {
-      "InstantiateClass": 7722,
-      "InstantiateFunction": 5526,
-      "EvaluateAsConstantExpr": 35047,
-      "CheckConstraintSatisfaction": 199120,
+      "InstantiateClass": 7729,
+      "InstantiateFunction": 5537,
+      "EvaluateAsConstantExpr": 34789,
+      "CheckConstraintSatisfaction": 198042,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -1283,15 +1283,15 @@
       "object_bytes": 1440,
       "code_bytes": 87,
       "symbol_bytes": 1353,
-      "decls_total": 242542,
-      "function_decls": 10497,
+      "decls_total": 243353,
+      "function_decls": 10608,
       "twin": "include/cstdio+scaling_workload+utility"
     },
     "scaling/narrow_256": {
-      "InstantiateClass": 7914,
-      "InstantiateFunction": 5910,
-      "EvaluateAsConstantExpr": 38119,
-      "CheckConstraintSatisfaction": 204304,
+      "InstantiateClass": 7921,
+      "InstantiateFunction": 5921,
+      "EvaluateAsConstantExpr": 37861,
+      "CheckConstraintSatisfaction": 203226,
       "census": {
         "quantity_spec": 107,
         "named_unit": 51,
@@ -1302,15 +1302,15 @@
       "object_bytes": 1440,
       "code_bytes": 87,
       "symbol_bytes": 1353,
-      "decls_total": 247342,
-      "function_decls": 10689,
+      "decls_total": 248153,
+      "function_decls": 10800,
       "twin": "include/cstdio+scaling_workload+utility"
     },
     "scaling/specs_broad_016": {
-      "InstantiateClass": 1466,
-      "InstantiateFunction": 1178,
-      "EvaluateAsConstantExpr": 6673,
-      "CheckConstraintSatisfaction": 54432,
+      "InstantiateClass": 1470,
+      "InstantiateFunction": 1192,
+      "EvaluateAsConstantExpr": 6627,
+      "CheckConstraintSatisfaction": 54912,
       "census": {
         "quantity_spec": 8,
         "named_unit": 3,
@@ -1319,15 +1319,15 @@
       "object_bytes": 1288,
       "code_bytes": 77,
       "symbol_bytes": 1211,
-      "decls_total": 107018,
-      "function_decls": 5940,
+      "decls_total": 107989,
+      "function_decls": 6033,
       "twin": "include/cstdio+spec_workload"
     },
     "scaling/specs_broad_064": {
-      "InstantiateClass": 1912,
-      "InstantiateFunction": 1624,
-      "EvaluateAsConstantExpr": 8617,
-      "CheckConstraintSatisfaction": 67189,
+      "InstantiateClass": 1916,
+      "InstantiateFunction": 1638,
+      "EvaluateAsConstantExpr": 8283,
+      "CheckConstraintSatisfaction": 66469,
       "census": {
         "quantity_spec": 8,
         "named_unit": 3,
@@ -1336,15 +1336,15 @@
       "object_bytes": 1288,
       "code_bytes": 77,
       "symbol_bytes": 1211,
-      "decls_total": 115880,
-      "function_decls": 6356,
+      "decls_total": 116410,
+      "function_decls": 6449,
       "twin": "include/cstdio+spec_workload"
     },
     "scaling/specs_broad_256": {
-      "InstantiateClass": 4298,
-      "InstantiateFunction": 3872,
-      "EvaluateAsConstantExpr": 17450,
-      "CheckConstraintSatisfaction": 125384,
+      "InstantiateClass": 4302,
+      "InstantiateFunction": 3886,
+      "EvaluateAsConstantExpr": 15964,
+      "CheckConstraintSatisfaction": 119864,
       "census": {
         "quantity_spec": 8,
         "named_unit": 3,
@@ -1353,15 +1353,15 @@
       "object_bytes": 1288,
       "code_bytes": 77,
       "symbol_bytes": 1211,
-      "decls_total": 159450,
-      "function_decls": 8412,
+      "decls_total": 158171,
+      "function_decls": 8505,
       "twin": "include/cstdio+spec_workload"
     },
     "scaling/typed_broad_016": {
-      "InstantiateClass": 6360,
-      "InstantiateFunction": 4830,
-      "EvaluateAsConstantExpr": 37172,
-      "CheckConstraintSatisfaction": 199093,
+      "InstantiateClass": 6363,
+      "InstantiateFunction": 4838,
+      "EvaluateAsConstantExpr": 36911,
+      "CheckConstraintSatisfaction": 197917,
       "census": {
         "quantity_spec": 61,
         "named_unit": 51,
@@ -1372,15 +1372,15 @@
       "object_bytes": 1440,
       "code_bytes": 87,
       "symbol_bytes": 1353,
-      "decls_total": 241489,
-      "function_decls": 10058,
+      "decls_total": 242883,
+      "function_decls": 10166,
       "twin": "include/cstdio+typed_workload"
     },
     "scaling/typed_broad_064": {
-      "InstantiateClass": 7692,
-      "InstantiateFunction": 6852,
-      "EvaluateAsConstantExpr": 56705,
-      "CheckConstraintSatisfaction": 306629,
+      "InstantiateClass": 7695,
+      "InstantiateFunction": 6860,
+      "EvaluateAsConstantExpr": 56072,
+      "CheckConstraintSatisfaction": 302843,
       "census": {
         "quantity_spec": 61,
         "named_unit": 51,
@@ -1391,15 +1391,15 @@
       "object_bytes": 1440,
       "code_bytes": 87,
       "symbol_bytes": 1353,
-      "decls_total": 317484,
-      "function_decls": 12350,
+      "decls_total": 319307,
+      "function_decls": 12458,
       "twin": "include/cstdio+typed_workload"
     },
     "scaling/typed_broad_256": {
-      "InstantiateClass": 18053,
-      "InstantiateFunction": 22366,
-      "EvaluateAsConstantExpr": 213933,
-      "CheckConstraintSatisfaction": 1080420,
+      "InstantiateClass": 18056,
+      "InstantiateFunction": 22374,
+      "EvaluateAsConstantExpr": 211386,
+      "CheckConstraintSatisfaction": 1061672,
       "census": {
         "quantity_spec": 61,
         "named_unit": 51,
@@ -1410,15 +1410,15 @@
       "object_bytes": 1440,
       "code_bytes": 87,
       "symbol_bytes": 1353,
-      "decls_total": 1118935,
-      "function_decls": 30330,
+      "decls_total": 1126847,
+      "function_decls": 30438,
       "twin": "include/cstdio+typed_workload"
     },
     "systems/user_defined_units": {
-      "InstantiateClass": 7528,
-      "InstantiateFunction": 5373,
-      "EvaluateAsConstantExpr": 33847,
-      "CheckConstraintSatisfaction": 190679,
+      "InstantiateClass": 7535,
+      "InstantiateFunction": 5384,
+      "EvaluateAsConstantExpr": 33593,
+      "CheckConstraintSatisfaction": 189699,
       "census": {
         "quantity_spec": 109,
         "named_unit": 56,
@@ -1429,15 +1429,15 @@
       "object_bytes": 1744,
       "code_bytes": 163,
       "symbol_bytes": 1581,
-      "decls_total": 238233,
-      "function_decls": 10272,
+      "decls_total": 239124,
+      "function_decls": 10383,
       "twin": "include/cstdio+mechanics+si+space_and_time-bd8c"
     },
     "text/output_format": {
-      "InstantiateClass": 6005,
-      "InstantiateFunction": 4634,
-      "EvaluateAsConstantExpr": 33636,
-      "CheckConstraintSatisfaction": 185332,
+      "InstantiateClass": 6008,
+      "InstantiateFunction": 4642,
+      "EvaluateAsConstantExpr": 33541,
+      "CheckConstraintSatisfaction": 185411,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -1448,15 +1448,15 @@
       "object_bytes": 378400,
       "code_bytes": 124642,
       "symbol_bytes": 253758,
-      "decls_total": 221886,
-      "function_decls": 9565,
+      "decls_total": 223148,
+      "function_decls": 9673,
       "twin": "include/cstdio+format+output_workload"
     },
     "text/output_format_advanced": {
-      "InstantiateClass": 6152,
-      "InstantiateFunction": 4900,
-      "EvaluateAsConstantExpr": 35676,
-      "CheckConstraintSatisfaction": 194548,
+      "InstantiateClass": 6144,
+      "InstantiateFunction": 4871,
+      "EvaluateAsConstantExpr": 35169,
+      "CheckConstraintSatisfaction": 192028,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -1467,15 +1467,15 @@
       "object_bytes": 427384,
       "code_bytes": 139402,
       "symbol_bytes": 287982,
-      "decls_total": 229542,
-      "function_decls": 9900,
+      "decls_total": 229484,
+      "function_decls": 9968,
       "twin": "include/output_workload+print"
     },
     "text/output_ostream": {
-      "InstantiateClass": 5555,
-      "InstantiateFunction": 3817,
-      "EvaluateAsConstantExpr": 27563,
-      "CheckConstraintSatisfaction": 154056,
+      "InstantiateClass": 5558,
+      "InstantiateFunction": 3829,
+      "EvaluateAsConstantExpr": 27438,
+      "CheckConstraintSatisfaction": 154097,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -1483,18 +1483,18 @@
         "prefixed_unit": 673,
         "point_origin": 3
       },
-      "object_bytes": 43168,
+      "object_bytes": 43288,
       "code_bytes": 11624,
-      "symbol_bytes": 31544,
-      "decls_total": 204031,
-      "function_decls": 8809,
+      "symbol_bytes": 31664,
+      "decls_total": 205260,
+      "function_decls": 8921,
       "twin": "include/iostream+ostream+output_workload"
     },
     "text/output_printf": {
-      "InstantiateClass": 5358,
-      "InstantiateFunction": 3567,
-      "EvaluateAsConstantExpr": 25495,
-      "CheckConstraintSatisfaction": 141144,
+      "InstantiateClass": 5361,
+      "InstantiateFunction": 3575,
+      "EvaluateAsConstantExpr": 25398,
+      "CheckConstraintSatisfaction": 141218,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -1505,15 +1505,15 @@
       "object_bytes": 1968,
       "code_bytes": 206,
       "symbol_bytes": 1762,
-      "decls_total": 196954,
-      "function_decls": 8486,
+      "decls_total": 198229,
+      "function_decls": 8594,
       "twin": "include/cstdio+output_workload"
     },
     "text/output_println": {
-      "InstantiateClass": 6040,
-      "InstantiateFunction": 4670,
-      "EvaluateAsConstantExpr": 33805,
-      "CheckConstraintSatisfaction": 185336,
+      "InstantiateClass": 6043,
+      "InstantiateFunction": 4678,
+      "EvaluateAsConstantExpr": 33710,
+      "CheckConstraintSatisfaction": 185415,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -1524,15 +1524,15 @@
       "object_bytes": 379680,
       "code_bytes": 125127,
       "symbol_bytes": 254553,
-      "decls_total": 222842,
-      "function_decls": 9638,
+      "decls_total": 224104,
+      "function_decls": 9746,
       "twin": "include/format+output_workload+print"
     },
     "umbrella/codata_2022_umbrella": {
-      "InstantiateClass": 11818,
-      "InstantiateFunction": 15052,
-      "EvaluateAsConstantExpr": 66510,
-      "CheckConstraintSatisfaction": 315155,
+      "InstantiateClass": 11821,
+      "InstantiateFunction": 15060,
+      "EvaluateAsConstantExpr": 66030,
+      "CheckConstraintSatisfaction": 310389,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -1543,14 +1543,14 @@
       "object_bytes": 1016,
       "code_bytes": 51,
       "symbol_bytes": 965,
-      "decls_total": 414374,
-      "function_decls": 19332
+      "decls_total": 412905,
+      "function_decls": 19440
     },
     "umbrella/codata_lean_umbrella": {
-      "InstantiateClass": 4755,
-      "InstantiateFunction": 4590,
-      "EvaluateAsConstantExpr": 22170,
-      "CheckConstraintSatisfaction": 137700,
+      "InstantiateClass": 4758,
+      "InstantiateFunction": 4598,
+      "EvaluateAsConstantExpr": 22008,
+      "CheckConstraintSatisfaction": 137329,
       "census": {
         "quantity_spec": 31,
         "named_unit": 33,
@@ -1561,14 +1561,14 @@
       "object_bytes": 1016,
       "code_bytes": 51,
       "symbol_bytes": 965,
-      "decls_total": 192103,
-      "function_decls": 9304
+      "decls_total": 192791,
+      "function_decls": 9412
     },
     "umbrella/codata_umbrella": {
-      "InstantiateClass": 20951,
-      "InstantiateFunction": 29732,
-      "EvaluateAsConstantExpr": 130494,
-      "CheckConstraintSatisfaction": 546000,
+      "InstantiateClass": 20954,
+      "InstantiateFunction": 29740,
+      "EvaluateAsConstantExpr": 129654,
+      "CheckConstraintSatisfaction": 532750,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -1579,14 +1579,14 @@
       "object_bytes": 1008,
       "code_bytes": 51,
       "symbol_bytes": 957,
-      "decls_total": 716865,
-      "function_decls": 33572
+      "decls_total": 712200,
+      "function_decls": 33680
     },
     "umbrella/isq_atomic_and_nuclear_physics_umbrella": {
-      "InstantiateClass": 2184,
-      "InstantiateFunction": 1455,
-      "EvaluateAsConstantExpr": 8508,
-      "CheckConstraintSatisfaction": 70182,
+      "InstantiateClass": 2187,
+      "InstantiateFunction": 1469,
+      "EvaluateAsConstantExpr": 8462,
+      "CheckConstraintSatisfaction": 69861,
       "census": {
         "quantity_spec": 32,
         "named_unit": 3,
@@ -1595,14 +1595,14 @@
       "object_bytes": 1032,
       "code_bytes": 51,
       "symbol_bytes": 981,
-      "decls_total": 118670,
-      "function_decls": 6204
+      "decls_total": 119539,
+      "function_decls": 6297
     },
     "umbrella/isq_electromagnetism_umbrella": {
-      "InstantiateClass": 6316,
-      "InstantiateFunction": 4218,
-      "EvaluateAsConstantExpr": 22277,
-      "CheckConstraintSatisfaction": 169953,
+      "InstantiateClass": 6319,
+      "InstantiateFunction": 4232,
+      "EvaluateAsConstantExpr": 22048,
+      "CheckConstraintSatisfaction": 168523,
       "census": {
         "quantity_spec": 135,
         "named_unit": 3,
@@ -1611,14 +1611,14 @@
       "object_bytes": 1024,
       "code_bytes": 51,
       "symbol_bytes": 973,
-      "decls_total": 190347,
-      "function_decls": 8968
+      "decls_total": 190677,
+      "function_decls": 9061
     },
     "umbrella/isq_information_science_umbrella": {
-      "InstantiateClass": 3159,
-      "InstantiateFunction": 2240,
-      "EvaluateAsConstantExpr": 12177,
-      "CheckConstraintSatisfaction": 93653,
+      "InstantiateClass": 3162,
+      "InstantiateFunction": 2254,
+      "EvaluateAsConstantExpr": 12074,
+      "CheckConstraintSatisfaction": 92979,
       "census": {
         "quantity_spec": 78,
         "named_unit": 3,
@@ -1627,14 +1627,14 @@
       "object_bytes": 1024,
       "code_bytes": 51,
       "symbol_bytes": 973,
-      "decls_total": 138118,
-      "function_decls": 6998
+      "decls_total": 138818,
+      "function_decls": 7091
     },
     "umbrella/isq_light_and_radiation_umbrella": {
-      "InstantiateClass": 3920,
-      "InstantiateFunction": 2741,
-      "EvaluateAsConstantExpr": 14643,
-      "CheckConstraintSatisfaction": 112128,
+      "InstantiateClass": 3923,
+      "InstantiateFunction": 2755,
+      "EvaluateAsConstantExpr": 14457,
+      "CheckConstraintSatisfaction": 110790,
       "census": {
         "quantity_spec": 104,
         "named_unit": 3,
@@ -1643,14 +1643,14 @@
       "object_bytes": 1024,
       "code_bytes": 51,
       "symbol_bytes": 973,
-      "decls_total": 153167,
-      "function_decls": 7492
+      "decls_total": 153578,
+      "function_decls": 7585
     },
     "umbrella/isq_mechanics_umbrella": {
-      "InstantiateClass": 4583,
-      "InstantiateFunction": 3227,
-      "EvaluateAsConstantExpr": 16908,
-      "CheckConstraintSatisfaction": 127762,
+      "InstantiateClass": 4586,
+      "InstantiateFunction": 3241,
+      "EvaluateAsConstantExpr": 16701,
+      "CheckConstraintSatisfaction": 126397,
       "census": {
         "quantity_spec": 107,
         "named_unit": 3,
@@ -1659,14 +1659,14 @@
       "object_bytes": 1016,
       "code_bytes": 51,
       "symbol_bytes": 965,
-      "decls_total": 163097,
-      "function_decls": 7960
+      "decls_total": 163461,
+      "function_decls": 8053
     },
     "umbrella/isq_space_and_time_umbrella": {
-      "InstantiateClass": 2795,
-      "InstantiateFunction": 1972,
-      "EvaluateAsConstantExpr": 10802,
-      "CheckConstraintSatisfaction": 84438,
+      "InstantiateClass": 2798,
+      "InstantiateFunction": 1986,
+      "EvaluateAsConstantExpr": 10714,
+      "CheckConstraintSatisfaction": 83876,
       "census": {
         "quantity_spec": 61,
         "named_unit": 3,
@@ -1675,14 +1675,14 @@
       "object_bytes": 1024,
       "code_bytes": 51,
       "symbol_bytes": 973,
-      "decls_total": 130904,
-      "function_decls": 6727
+      "decls_total": 131654,
+      "function_decls": 6820
     },
     "umbrella/isq_thermodynamics_umbrella": {
-      "InstantiateClass": 5421,
-      "InstantiateFunction": 3790,
-      "EvaluateAsConstantExpr": 19884,
-      "CheckConstraintSatisfaction": 148861,
+      "InstantiateClass": 5424,
+      "InstantiateFunction": 3804,
+      "EvaluateAsConstantExpr": 19581,
+      "CheckConstraintSatisfaction": 146755,
       "census": {
         "quantity_spec": 138,
         "named_unit": 3,
@@ -1691,14 +1691,14 @@
       "object_bytes": 1024,
       "code_bytes": 51,
       "symbol_bytes": 973,
-      "decls_total": 179646,
-      "function_decls": 8517
+      "decls_total": 179709,
+      "function_decls": 8610
     },
     "umbrella/isq_umbrella": {
-      "InstantiateClass": 11275,
-      "InstantiateFunction": 7506,
-      "EvaluateAsConstantExpr": 39753,
-      "CheckConstraintSatisfaction": 291021,
+      "InstantiateClass": 11278,
+      "InstantiateFunction": 7520,
+      "EvaluateAsConstantExpr": 39159,
+      "CheckConstraintSatisfaction": 287015,
       "census": {
         "quantity_spec": 288,
         "named_unit": 3,
@@ -1707,14 +1707,14 @@
       "object_bytes": 1008,
       "code_bytes": 51,
       "symbol_bytes": 957,
-      "decls_total": 281669,
-      "function_decls": 12212
+      "decls_total": 280812,
+      "function_decls": 12305
     },
     "umbrella/si_lean_umbrella": {
-      "InstantiateClass": 3562,
-      "InstantiateFunction": 2565,
-      "EvaluateAsConstantExpr": 16101,
-      "CheckConstraintSatisfaction": 104925,
+      "InstantiateClass": 3565,
+      "InstantiateFunction": 2573,
+      "EvaluateAsConstantExpr": 16057,
+      "CheckConstraintSatisfaction": 105313,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -1725,14 +1725,14 @@
       "object_bytes": 1008,
       "code_bytes": 51,
       "symbol_bytes": 957,
-      "decls_total": 156266,
-      "function_decls": 7461
+      "decls_total": 157390,
+      "function_decls": 7569
     },
     "umbrella/si_umbrella": {
-      "InstantiateClass": 4979,
-      "InstantiateFunction": 3055,
-      "EvaluateAsConstantExpr": 22287,
-      "CheckConstraintSatisfaction": 121893,
+      "InstantiateClass": 4982,
+      "InstantiateFunction": 3063,
+      "EvaluateAsConstantExpr": 22227,
+      "CheckConstraintSatisfaction": 122173,
       "census": {
         "quantity_spec": 31,
         "named_unit": 51,
@@ -1743,14 +1743,14 @@
       "object_bytes": 1008,
       "code_bytes": 51,
       "symbol_bytes": 957,
-      "decls_total": 180480,
-      "function_decls": 7929
+      "decls_total": 181550,
+      "function_decls": 8037
     },
     "umbrella/si_units_umbrella": {
-      "InstantiateClass": 2905,
-      "InstantiateFunction": 2059,
-      "EvaluateAsConstantExpr": 12436,
-      "CheckConstraintSatisfaction": 93661,
+      "InstantiateClass": 2908,
+      "InstantiateFunction": 2067,
+      "EvaluateAsConstantExpr": 12400,
+      "CheckConstraintSatisfaction": 94124,
       "census": {
         "quantity_spec": 31,
         "named_unit": 32,
@@ -1761,8 +1761,8 @@
       "object_bytes": 1008,
       "code_bytes": 51,
       "symbol_bytes": 957,
-      "decls_total": 139984,
-      "function_decls": 6918
+      "decls_total": 141153,
+      "function_decls": 7026
     }
   }
 }
