@@ -3076,6 +3076,75 @@ The 134 constraint checks that stay (+0.27 %) are the declarations #900 added. N
 
 **How to find the next one.** A workflow that defines nothing, `control/core_only` or an umbrella, should show no instantiation of a template its headers merely use inside a function template. In its `attribute` table, any `std::` class template that appears or grows between two refs (`optional`, `array`, `pair`, `tuple`, `basic_string_view`) points at a non-dependent type in a template body. The grep that follows is for `constexpr std::` and `const std::` declarations inside function templates whose initializer is dependent.
 
+## 38. Magnitude operations that form their result type once
+
+§20 traced the CODATA bill to `unit_magnitude` and found that one constant, with its uncertainty and two canonical-unit computations, materialized 110 distinct magnitude types, because the pack merge of `*` formed a specialization for nearly every suffix of every product. §20 removed the friend tax those types paid, but not the types, and mp-units #922 (open at the time of writing) removes them.
+
+Each magnitude type is now read once into a `consteval` descriptor, an array of terms (base, exponent, value, symbol), each memoized per element, the array per type. `*`, `/` and `common_magnitude` run one sorted merge over two descriptors, `pow` rescales the exponents, and the result is a plan of `{source element, exponent}` pairs. The result type is then formed in one pack expansion that indexes the operand elements as a type pack (`__type_pack_element`, C++26 pack indexing, or a `type_list` leaf on GCC 12 and 13). No step recurses through a pack, and no intermediate magnitude type exists.
+
+Equality needed its own fix. `a == b` on two magnitudes was a function template over two `UnitMagnitude` parameters, so every comparison deduced and checked both the normal and the reversed candidate, about 16 constraint checks per comparison and 5,656 in `si.h` alone. Now every `unit_magnitude` converts to a `magnitude_identity` that holds the address of a per-type token, and one non-template hidden friend compares the two tokens.
+
+Clang 23 and libc++, C++26, against `878d5d4a9a`:
+
+| workflow | instantiations | constant evaluations | constraint checks |
+|---|---:|---:|---:|
+| `umbrella/codata_umbrella` | 50,768 -> 33,255 (-34.5 %) | 130,353 -> 113,175 (-13.2 %) | 531,879 -> 411,002 (-22.7 %) |
+| `umbrella/codata_2022_umbrella` | 26,955 -> 18,966 (-29.6 %) | 66,567 -> 59,568 (-10.5 %) | 310,915 -> 256,794 (-17.4 %) |
+| `constants/codata_expressions` | 16,280 -> 14,081 (-13.5 %) | 44,922 -> 42,696 (-5.0 %) | 238,643 -> 220,276 (-7.7 %) |
+| `umbrella/si_umbrella` | 8,119 -> 7,571 (-6.7 %) | 22,291 -> 21,966 (-1.5 %) | 123,833 -> 118,905 (-4.0 %) |
+| `umbrella/si_units_umbrella` | 5,049 -> 5,009 (-0.8 %) | 12,508 -> 12,622 (+0.9 %) | 95,926 -> 95,739 (-0.2 %) |
+| `control/core_only` | 2,292 -> 2,240 (-2.3 %) | 5,874 -> 5,835 (-0.7 %) | 53,399 -> 53,118 (-0.5 %) |
+
+C++20 and C++23 are within 1.3 percentage points of these. The saving grows with the number of magnitude operations a TU performs (`scaling/define_constants_016`, `_064` and `_256`: -9.3, -16.4 and -33.7 % instantiations), so `codata_umbrella` loses a third of its instantiations and `core_only` 2.3 %. Peak memory of `codata_umbrella` in C++23 fell from 758 to 563 MiB on clang 23 and from 954 to 730 MiB on gcc 15. On gcc, `si_umbrella` and `codata_lean_umbrella` rose by about 25 MiB each. The wall-time differences on the same run were below the noise of the laptop, and are not reported.
+
+The one row that went up is `si_units_umbrella`. It defines about 96 entities, mostly quantity specifications, and performs few magnitude operations. Forming a result by indexing costs a fixed few constant evaluations per element (the index, the exponent and the element as template arguments), which the old recursion apparently did not pay as constant evaluations. With few operations to save on, the fixed cost shows.
+
+Two smaller costs turned up on the way. A `std::string_view` member in the term cost about 2,000 constraint checks per TU with libc++ in C++23 and C++26, through its range constructor, so the symbol is held as two C strings. libc++'s `std::integer_sequence` derives from a base that evaluates every index again, so the index lists come from `__make_integer_seq` into a plain pack.
+
+The counts were taken on a revision before the last constraint fixes of #922, which added an `int`-range check to `*`, `/` and `pow`.
+
+**How to find the next one.** In a `-ftime-trace` or in `bench.py attribute`, look for a class template with thousands of specializations that no source line names, the way `unit_magnitude` showed up in §20. Such a template is usually the intermediate of a recursive algorithm over a pack. If the data the algorithm needs fits in a `consteval` value, compute in values and form only the final type.
+
+## 39. A unit product paid for the quantity of its operand
+
+`unit * unit` and `unit / unit` are found through argument-dependent lookup in `reference_operators`, the base that units and `reference` share. The same base holds the six operators that make a quantity from a value and a reference: `Rep * R`, `Rep / R`, their deprecated offset-unit twins, and the deleted `R * Rep` and `R / Rep`. With a unit on both sides, all six are candidates. Their constraint was `RepresentationOf<get_quantity_spec(R{})> Rep` in the template head, or `RepresentationOf<std::remove_cvref_t<Rep>, get_quantity_spec(R{})>` in the requires-clause, and `get_quantity_spec` of a derived unit runs an `expr_map` that turns each factor into a quantity specification. The first atom of `RepresentationOf` is `representation_enabled<T>`, which is false for every unit, and the argument was computed anyway. It showed up in the per-shape costs taken for the symbolic-expression rewrite: `kilo<gram> * pow<2>(metre) / pow<2>(second) * metre / gram` took 172 instantiations, and 68 of them were nested under the constraint checks of these candidates.
+
+Clang 23.1.7, libc++, C++26, instantiations nested in the parse of one probe function per shape:
+
+| form of the constraint | `m * g * s` | `(m * s) / (g * s)` | five-factor product | corpus |
+|---|---:|---:|---:|---|
+| master | 54 | 137 | 172 | |
+| requires-expression around `RepresentationOf` | 45 | 67 | 104 | constraint checks +10.3 % on `scaling/broad_256` |
+| `SomeRepresentation<Rep>` gate first | 45 | 67 | 104 | +600 to +680 constraint checks in every TU |
+| `!Reference<Rep>` first | 45 | 67 | 104 | +2 constant evaluations and +5 checks per defined constant |
+| `RepresentationOf` behind a concept over the two types | 54 | 137 | 172 | |
+| `representation_enabled<Rep> &&` in front of the old check | 45 | 67 | 104 | no column up on any workflow |
+
+A variable template around the check also saved the instantiations, but its diagnostic says only that the variable is false. The last row is what shipped: each of the six candidates gains a leading `detail::representation_enabled<Rep>`, the type-constraint moves into the requires-clause behind it, and `RepresentationOf<Rep, get_quantity_spec(R{})>` stays as it was. A rejected `std::string * si::metre` still reports `RepresentationOf<std::string, ...>` and the reason under it.
+
+Corpus, clang 23.1.7 and libc++, C++26, against `54dbad386b`:
+
+| workflow | instantiations | constant evaluations | constraint checks |
+|---|---:|---:|---:|
+| `umbrella/codata_2022_umbrella` | 26,955 -> 23,872 (-11.4 %) | 66,567 -> 61,483 (-7.6 %) | 310,915 -> 253,214 (-18.6 %) |
+| `umbrella/codata_lean_umbrella` | 9,430 -> 8,234 (-12.7 %) | 22,122 -> 20,300 (-8.2 %) | 138,844 -> 117,641 (-15.3 %) |
+| `umbrella/codata_umbrella` | 50,768 -> 46,459 (-8.5 %) | 130,353 -> 123,481 (-5.3 %) | 531,879 -> 458,896 (-13.7 %) |
+| `constants/codata_expressions` | 16,280 -> 15,320 (-5.9 %) | 44,922 -> 43,423 (-3.3 %) | 238,643 -> 220,433 (-7.6 %) |
+| `umbrella/si_umbrella` | 8,119 -> 7,619 (-6.2 %) | 22,291 -> 21,602 (-3.1 %) | 123,833 -> 114,825 (-7.3 %) |
+| `umbrella/si_units_umbrella` | 5,049 -> 4,754 (-5.8 %) | 12,508 -> 12,092 (-3.3 %) | 95,926 -> 90,171 (-6.0 %) |
+| `real_life/glide_computer` | 17,119 -> 16,563 (-3.2 %) | 62,342 -> 61,514 (-1.3 %) | 314,697 -> 304,558 (-3.2 %) |
+| `scaling/define_constants_256` | 16,584 -> 16,093 (-3.0 %) | 44,658 -> 43,715 (-2.1 %) | 195,044 -> 185,372 (-5.0 %) |
+| `scaling/broad_256` | 40,786 -> 40,155 (-1.5 %) | 200,872 -> 199,763 (-0.6 %) | 1,001,845 -> 987,524 (-1.4 %) |
+| `control/core_only` | 2,292 -> 2,284 (-0.3 %) | 5,874 -> 5,850 (-0.4 %) | 53,399 -> 53,314 (-0.2 %) |
+
+No gated column went up on any workflow in C++20, C++23 or C++26. The medians in C++23 are -3.2 % class instantiations, -5.0 % function instantiations, -2.0 % constant evaluations, -4.8 % constraint checks and -2.5 % declarations, and C++20 gains a little more (-6.4 % constraint checks). The CODATA headers gain most because each of their constants is defined from products and quotients of units. The quantity-specification shapes did not move.
+
+The first version that passed the gate had two more pieces: `!Reference<Rep>` after `representation_enabled`, and the `RepresentationOf` check behind a concept over the two types. A review of the comment explaining them found that neither did anything. `disable_representation` is already true for every `SymbolicConstant`, so `representation_enabled` rejects units, references, magnitudes and quantity specifications by itself, and the concept wrapper alone saves nothing (the fifth row). Removing both changed no shape count and no corpus row.
+
+This does not match §35. There, `(!Quantity<Value>) && RepresentationOf<Value, get_quantity_spec(R1)>` cost as much as the bare check although the first conjunct was false, and only a requires-expression saved the substitution. Here a false leading atom was enough to keep `get_quantity_spec(R{})` from being computed, while the same atom inside `RepresentationOf` was not. What makes the two cases differ is not explained yet.
+
+**How to find the next one.** Probe the expressions whose operands are never values, unit by unit and spec by spec, and look for instantiations nested under the constraint check of a candidate that ends up rejected. A candidate whose constraint passes a `consteval` result of one template parameter to a concept is the suspect, and the fix to try first is the cheapest rejecting atom in front of it, measured on the corpus before the requires-expression.
+
 ## Talk skeleton
 
 Most compile-time talks are about IWYU, qualified lookup, forward declarations, and PCH hygiene. That
@@ -3131,6 +3200,8 @@ wrong predictions from named people who were reasoning sensibly, and numbers for
     specialization; a function template's local pays for a written type in every TU that includes
     it. Both follow from where a type first has to be known. A red gate on an empty TU, traced to
     `std::optional<std::uintmax_t>` in two lines. (§36, §37)
+24. **Compute in values, form the type once.** A product of magnitudes recursed through two packs and left a type behind at every step. One `consteval` merge over arrays and one pack expansion take a third off the instantiations of the CODATA headers, and a token comparison replaces a two-candidate `operator==`. Where few operations run, the fixed cost of the indexing shows instead. (§20, §38)
+25. **The candidate that can never win still pays.** A product of two units also tried the six operators that make a quantity from a value, and each one computed the quantity of a unit before finding out that a unit is not a value. One cheap atom in front took 68 of 172 instantiations off a five-factor unit product and almost a fifth of the constraint checks off a CODATA header. Two more pieces in the first version did nothing, which a review of its comment found. (§35, §39)
 
 **Blog-length cut:** §0 down to the 2.5.0-vs-master table as the hook, then §2 (metric choice,
 including the 0.69 and 0.97 correlations) and §6 (the `output_format` chase, ending on the
@@ -3139,6 +3210,8 @@ is not the number that costs you* — which needs no mp-units background at all.
 
 ## Open threads
 
+- **Why §39 and §35 disagree.** A false leading atom stopped `get_quantity_spec(R{})` from being computed in §39 and did not stop `get_quantity_spec(R1)` in §35. A probe with both shapes in one TU on the same clang would say whether the difference is the argument (a reference type versus a non-type template parameter of a `quantity`), the place (template head versus requires-clause), or the compiler build. Wall time for §39 is not measured either: a `Compile cost` dispatch with `compare_ref` set to `54dbad386b` gives it.
+- **Counts and time for §38 on the merged tree.** The counts are from a revision before the last constraint fixes of #922, and the wall time is below the laptop's noise. Once #922 merges, a `Compile cost` dispatch with `compare_ref` set to `878d5d4a9a` gives both on the fleet.
 - **Timing for §36.** The sweep has counts only, taken on a loaded laptop. A `Compile cost` dispatch
   with `compare_ref` set to `72b75d99e7` gives the wall time of the combined tree on the fleet, and
   the gate run on the same tree says whether any use-basis row moved up.
