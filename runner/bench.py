@@ -317,6 +317,8 @@ def trace_counts(trace: Path):
         # match the prefix too, and it is a use, not a definition.
         if e["name"] == "InstantiateClass":
             detail = e.get("args", {}).get("detail", "")
+            if detail.startswith(CENSUS_COMPUTED):
+                continue
             for kind, prefix in CENSUS_KINDS:
                 if detail.startswith(prefix) and detail not in seen:
                     seen.add(detail)
@@ -375,6 +377,13 @@ CENSUS_KINDS = (("named_unit", "mp_units::named_unit<"),
                 ("named_constant", "mp_units::named_constant<"),
                 ("point_origin", "mp_units::absolute_point_origin<"),
                 ("point_origin", "mp_units::relative_point_origin<"))
+
+# The one specialization of a scaffolding template that nobody defines: `kind_of_<Q>` of a derived Q
+# derives from `quantity_spec<kind_of_<Q>, Q{}>`, so it appears whenever a header COMPUTES a kind,
+# e.g. `get_quantity_spec(si::volt)`. Counting it made the census move with work a header stopped
+# doing: mp-units #924 removed 11 of them from umbrella/si_units_umbrella, the census priced 11 fewer
+# specs, and a 4.3% drop in constant evaluations gated as +3.6% growth.
+CENSUS_COMPUTED = "mp_units::quantity_spec<mp_units::kind_of_<"
 
 
 def census_delta(old: dict, new: dict):
