@@ -6,9 +6,12 @@ The official compile-time performance suite for mp-units (see README.md for user
 
 ## Working rules
 
-- NEVER `git push` or create PRs/repos on GitHub - Mateusz does that himself.
-- Present substantial changes as an uncommitted diff for review; commit only on an explicit
-  "commit"; one logical commit per reviewable unit.
+- `docs/findings.md` is the agent's own source material for later articles and talks, and
+  Mateusz does not review it. Commit and push findings yourself, one logical commit each, with
+  numbers that can be traced to a run or a commit.
+- Everything else (the runner, the workflows, CI, baselines) is committed only on an explicit
+  "commit" and pushed only on an explicit "push". Baselines also need his OK on the justified
+  rows first. Never create PRs or repos on GitHub.
 - NEVER write to `/mnt/d/Claude` (the shared drive) without asking first. It is a deliberate
   inter-repo/inter-machine/inter-OS exchange point, not scratch space - temporary files go to the
   session scratchpad. The one standing exception is this repo's `memory/` symlink, which lives
