@@ -3118,11 +3118,11 @@ Clang 23.1.7, libc++, C++26, instantiations nested in the parse of one probe fun
 | `SomeRepresentation<Rep>` gate first | 45 | 67 | 104 | +600 to +680 constraint checks in every TU |
 | `!Reference<Rep>` first | 45 | 67 | 104 | +2 constant evaluations and +5 checks per defined constant |
 | `RepresentationOf` behind a concept over the two types | 54 | 137 | 172 | |
-| `representation_enabled<Rep> &&` in front of the old check | 45 | 67 | 104 | no column up on any workflow |
+| `representation_enabled<Rep> &&` in front of the old check | 45 | 67 | 104 | whole TU down everywhere, use basis up (below) |
 
 A variable template around the check also saved the instantiations, but its diagnostic says only that the variable is false. The last row is what shipped: each of the six candidates gains a leading `detail::representation_enabled<Rep>`, the type-constraint moves into the requires-clause behind it, and `RepresentationOf<Rep, get_quantity_spec(R{})>` stays as it was. A rejected `std::string * si::metre` still reports `RepresentationOf<std::string, ...>` and the reason under it.
 
-Corpus, clang 23.1.7 and libc++, C++26, against `54dbad386b`:
+Corpus, whole TU, clang 23.1.7 and libc++, C++26, against `54dbad386b`:
 
 | workflow | instantiations | constant evaluations | constraint checks |
 |---|---:|---:|---:|
@@ -3137,13 +3137,42 @@ Corpus, clang 23.1.7 and libc++, C++26, against `54dbad386b`:
 | `scaling/broad_256` | 40,786 -> 40,155 (-1.5 %) | 200,872 -> 199,763 (-0.6 %) | 1,001,845 -> 987,524 (-1.4 %) |
 | `control/core_only` | 2,292 -> 2,284 (-0.3 %) | 5,874 -> 5,850 (-0.4 %) | 53,399 -> 53,314 (-0.2 %) |
 
-No gated column went up on any workflow in C++20, C++23 or C++26. The medians in C++23 are -3.2 % class instantiations, -5.0 % function instantiations, -2.0 % constant evaluations, -4.8 % constraint checks and -2.5 % declarations, and C++20 gains a little more (-6.4 % constraint checks). The CODATA headers gain most because each of their constants is defined from products and quotients of units. The quantity-specification shapes did not move.
+No whole-TU count went up on any workflow in C++20, C++23 or C++26. The medians in C++23 are -3.2 % class instantiations, -5.0 % function instantiations, -2.0 % constant evaluations, -4.8 % constraint checks and -2.5 % declarations, and C++20 gains a little more (-6.4 % constraint checks). The CODATA headers gain most because each of their constants is defined from products and quotients of units. The quantity-specification shapes did not move.
+
+**What the gate measured.** The CI gate of mp-units #924 failed on all three standards: `generic/custom_representation` +7.3 % instantiations, `generic/dimensionless_and_angles` +7.0 %, `constants/codata_expressions` +4.3 %, and six more rows past the 3 % band. The gate compares the use basis, a workflow minus its include twin, and the comparison above was of whole TUs. Both are true at once. `custom_representation` is -429 instantiations as a TU, its include twin is -456, so its use basis is +27. The systems headers define units as products of units, and each product used to compute `get_quantity_spec` of its operand as a side effect. A workflow that later wrote `value * si::metre` found that result already there. Now nothing computes it until a quantity needs it. All 27 instantiations are that machinery (`get_quantity_spec`, `expr_map`, `get_kind_tree_root`), none of them in `reference_operators`. The extra atom adds its own few constant evaluations on every accepted `value * unit`. Sharing it between the six candidates through one concept took about 50 constraint checks off and left the failing instantiation and declaration rows where they were, so it was not kept.
+
+With modules the BMI is built once, so the shift is sharper. Clang 23.1.7, C++26, `import std`, against `e605245244b`:
+
+| | instantiations | constraint checks | declarations |
+|---|---:|---:|---:|
+| `bmi/mp_units.systems` | 59,565 -> 54,244 (-8.9 %) | 744,794 -> 657,627 (-11.7 %) | 840,369 -> 778,290 (-7.4 %) |
+| `constants/codata_expressions` | 3,191 -> 3,635 (+13.9 %) | 62,263 -> 69,827 (+12.1 %) | |
+| `scaling/broad_016` | 2,055 -> 2,226 (+8.3 %) | 66,314 -> 68,892 (+3.9 %) | |
+| `generic/custom_representation` | 290 -> 329 (+13.4 %) | 13,064 -> 13,594 (+4.1 %) | |
+
+The BMI computed the quantity specification of every unit used in a product, and every importer got it for free. A project needs a few of them, and now each TU pays for the ones it uses. A TU as heavy as `codata_expressions` uses up the BMI saving in about 12 importers, a typical one in 130 to 250. That arithmetic treats the old behavior as a cache, and it was not one: the headers computed those specifications because six rejected candidates touched them, not because anything chose what to precompute. Done on purpose, the same idea would put every unit symbol and every derived unit and quantity into the BMI, and every header-mode TU would pay for all of it. The counts also leave out what a bigger BMI costs each importer to load. The BMI should hold what the library defines, and a TU should compute what it uses. The maintainer kept the change for that reason and for the size of the BMI: `mp_units.systems` held about five times the declarations of `std` (4.9 times before, 4.6 after), and a BMI that size is an argument against standardizing the library.
+
+**The warm list.** A second commit of #924 chooses what the BMI precomputes. `mp-units-systems.cpp` already computed the canonical units of a short list for #887, and now it computes their quantity specifications too. The list grew from 32 to 55 units, chosen by what everyday, automotive and engineering code uses: the SI base and named units, `km`, `cm`, `mm`, `mile`, `inch`, `g`, `t`, `ms`, `min`, `h`, `d`, `L`, `mL`, `km/h`, `mi/h`, `kW`, `kW h`, `kPa`, `MPa`, `bar`, `N m`, `°C` and `deg`. A first draft took the units the corpus happens to use, and the maintainer rejected it: some workflows exercise niches that most projects never touch. The recorded run at `25be144` (Compile cost run 47111793750) against `7af1984`, clang 23.1.6:
+
+| | instantiations | constraint checks | declarations |
+|---|---:|---:|---:|
+| `bmi/mp_units.systems` | 59,565 -> 55,101 (-7.5 %) | 744,793 -> 670,156 (-10.0 %) | 838,496 -> 786,568 (-6.2 %) |
+| `parity/kinetic_energy` | 440 -> 361 (-18.0 %) | | |
+| `parity/unit_conversions` | 493 -> 422 (-14.4 %) | | |
+| `isq/kind_safe_interfaces` | 1,060 -> 968 (-8.7 %) | | |
+| `safety/simple_quantities` | 894 -> 830 (-7.2 %) | | |
+| `constants/codata_expressions` | 3,191 -> 3,394 (+6.4 %) | 62,263 -> 65,369 (+5.0 %) | |
+| `scaling/specs_broad_016` | 238 -> 272 (+14.3 %) | 2,806 -> 3,241 (+15.5 %) | |
+
+The BMI is still smaller than before #924, and an importer that uses common units is cheaper than before. The rows that stay up use what the list leaves out on purpose: CODATA constants, and in `specs_broad` the products `isq::duration * isq::length`, `isq::length * isq::thermodynamic_temperature` and `pow<2>(isq::duration)`, which the systems BMI used to compute while working out the specifications of its derived units.
+
+**The census counted a computation.** On the pull request, C++20 `umbrella/si_units_umbrella` failed the gate with constant evaluations at +3.6 % on the residual basis, while its raw count fell 4.3 % (12,755 -> 12,201). The census counts `mp_units::quantity_spec<...>` class instantiations as specifications the headers define. `kind_of_<Q>` of a derived Q derives from `quantity_spec<kind_of_<Q>, Q{}>`, so every kind a header computed was counted too. #924 removed 11 of them from that TU, the census priced 11 fewer specifications at 88.57 evaluations each, and the residual turned a drop into growth. The codata umbrellas carried 71 such entries and showed false room to tighten. C++23 and C++26 did not count them at all, so the error was in one standard only. `37bff10` skips that prefix, and with it the census is the same on both sides of #924 in every workflow. A census taken from the compiler is only as good as the assumption that each counted specialization is a definition. A library change that moves computed work from one place to another tests that assumption.
 
 The first version that passed the gate had two more pieces: `!Reference<Rep>` after `representation_enabled`, and the `RepresentationOf` check behind a concept over the two types. A review of the comment explaining them found that neither did anything. `disable_representation` is already true for every `SymbolicConstant`, so `representation_enabled` rejects units, references, magnitudes and quantity specifications by itself, and the concept wrapper alone saves nothing (the fifth row). Removing both changed no shape count and no corpus row.
 
-This does not match §35. There, `(!Quantity<Value>) && RepresentationOf<Value, get_quantity_spec(R1)>` cost as much as the bare check although the first conjunct was false, and only a requires-expression saved the substitution. Here a false leading atom was enough to keep `get_quantity_spec(R{})` from being computed, while the same atom inside `RepresentationOf` was not. What makes the two cases differ is not explained yet.
+This does not match §35. There, `(!Quantity<Value>) && RepresentationOf<Value, get_quantity_spec(R1)>` cost as much as the bare check although the first conjunct was false, and only a requires-expression saved the substitution. Here a false leading atom was enough to keep `get_quantity_spec(R{})` from being computed, while the same atom inside `RepresentationOf` was not. Why the two cases differ is not explained yet.
 
-**How to find the next one.** Probe the expressions whose operands are never values, unit by unit and spec by spec, and look for instantiations nested under the constraint check of a candidate that ends up rejected. A candidate whose constraint passes a `consteval` result of one template parameter to a concept is the suspect, and the fix to try first is the cheapest rejecting atom in front of it, measured on the corpus before the requires-expression.
+**How to find the next one.** Probe the expressions whose operands are never values, unit by unit and spec by spec, and look for instantiations nested under the constraint check of a candidate that ends up rejected. A candidate whose constraint passes a `consteval` result of one template parameter to a concept is the suspect, and the fix to try first is the cheapest rejecting atom in front of it, measured on the corpus before the requires-expression. Read the result on the use basis and on the modules arm as well as on whole TUs: work that a header did for every unit is work the TU does for its own units once the header stops.
 
 ## Talk skeleton
 
@@ -3201,7 +3230,7 @@ wrong predictions from named people who were reasoning sensibly, and numbers for
     it. Both follow from where a type first has to be known. A red gate on an empty TU, traced to
     `std::optional<std::uintmax_t>` in two lines. (§36, §37)
 24. **Compute in values, form the type once.** A product of magnitudes recursed through two packs and left a type behind at every step. One `consteval` merge over arrays and one pack expansion take up to a third off the instantiations of the CODATA headers, and a token comparison replaces a two-candidate `operator==`. Where few operations run, the fixed cost of the indexing shows instead. (§20, §38)
-25. **The candidate that can never win still pays.** A product of two units also tried the six operators that make a quantity from a value, and each one computed the quantity of a unit before finding out that a unit is not a value. One cheap atom in front took 68 of 172 instantiations off a five-factor unit product and almost a fifth of the constraint checks off a CODATA header. Two more pieces in the first version did nothing, which a review of its comment found. (§35, §39)
+25. **The candidate that can never win still pays.** A product of two units also tried the six operators that make a quantity from a value, and each one computed the quantity of a unit before finding out that a unit is not a value. One cheap atom in front took 68 of 172 instantiations off a five-factor unit product and almost a fifth of the constraint checks off a CODATA header, while the TUs that use units pay for their own. Two more pieces in the first version did nothing, which a review of its comment found. (§35, §39)
 
 **Blog-length cut:** §0 down to the 2.5.0-vs-master table as the hook, then §2 (metric choice,
 including the 0.69 and 0.97 correlations) and §6 (the `output_format` chase, ending on the
