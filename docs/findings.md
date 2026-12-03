@@ -3176,6 +3176,35 @@ This does not match §35. There, `(!Quantity<Value>) && RepresentationOf<Value, 
 
 **How to find the next one.** Probe the expressions whose operands are never values, unit by unit and spec by spec, and look for instantiations nested under the constraint check of a candidate that ends up rejected. A candidate whose constraint passes a `consteval` result of one template parameter to a concept is the suspect, and the fix to try first is the cheapest rejecting atom in front of it, measured on the corpus before the requires-expression. Read the result on the use basis and on the modules arm as well as on whole TUs: work that a header did for every unit is work the TU does for its own units once the header stops.
 
+## 40. Three overloads that took longer than 25 minutes
+
+The order rule of mp-units representations was spelled as three nested concepts: `Vector = Scalar || (order == 1 && ...)`, `Tensor = Vector || (order == 2 && ...)`. Nesting makes `Scalar` subsume `Vector` and `Vector` subsume `Tensor`, so an overload on `Scalar` beats one on `Vector` for a `double`. It also makes each concept a disjunction of conjunctions with about 70 atoms, most of them from `std::copyable` and `std::equality_comparable`. Ranking such overloads means comparing normal forms, and from clang 21 on that cost grows about twentyfold for every ten atoms (`todo/conversion-engine/llvm-subsumption/` in mp-units has the 71-line reproducer).
+
+Measured on master `af5f4736abc`, C++26, one overload set per TU, seconds including 9-16 s of header parsing, on a loaded laptop:
+
+| overload set | clang 20 | clang 21 | GCC 15 | clang 21, values |
+|---|---:|---:|---:|---:|
+| none (header cost) | 10.9 | 9.4 | 6.1 | 12.6 |
+| `detail::{Scalar,Vector,Tensor}Representation` | 64.7 | > 1500 | 7.4 | 13.6 |
+| `utility::{Scalar,Vector,Tensor}` (public) | 19.3 | > 1500 | 5.3 | 17.1 |
+| `utility::{Vector,Tensor}` (public) | 18.9 | 1,048 | 5.1 | 16.5 |
+
+The first row is the test mp-units disabled on clang 21-23. The other two are the public concepts a user may overload on, and nothing in the library does, which is why no workflow ever saw it.
+
+The fix that keeps every answer is to make each concept a conjunction of values in the opposite direction: `Tensor = slot<T, tensor>`, `Vector = Tensor<T> && slot<T, vector>`, `Scalar = Vector<T> && slot<T, scalar>`, where `slot` reads a per-type mask computed once. Subsumption only needs the atoms of `Tensor` to be a subset of those of `Vector`, and it is: three atoms, nothing to expand. Values alone, one atom per concept, would have made all three sets ambiguous. A prototype of the conjunctive form gave byte-identical verdicts for 39 concepts over 56 types, and identical choices in ten overload sets.
+
+A value atom costs a diagnostic: clang says the variable is false and stops. Writing each slot as `slot<T, tensor> || requires { requires TensorStructure<T>; }` keeps the old explanation. The second operand is evaluated only when the slot is empty, clang prints the reasons under a nested requirement, and for subsumption a requires-expression is one atom. Nesting it at several levels printed the same cause up to three times, so it belongs at one level only.
+
+What the satisfaction work costs outside ranking, clang 23.1.7, libc++, C++23, median over 51 workflows on the use basis:
+
+| arm | constant evaluations | constraint checks |
+|---|---:|---:|
+| order axis as values (conjunctive chain) | -0.5 % | -4.0 % |
+| plus the whole validity check as one cached value | -8.0 % | -15.9 % |
+| ceiling: character from the traits alone, no algebra checked | -9.7 % | -18.1 % |
+
+Instantiations do not move in any arm, which is why the gate never flagged this header. With modules and `import std` the first arm takes 13.8 % of the constraint checks off the whole TU, more than with headers, because the BMI has already paid the parsing. The single cached value reaches 80-90 % of the ceiling, `scaling/broad_256` loses 45 % of its constant evaluations, and three text workflows gain 1.3-1.4 %, all in standard-library concept atoms and not yet attributed. None of this is in the library yet; the options wait for a ruling (mp-units `todo/representation-concepts/note.md`).
+
 ## Talk skeleton
 
 Most compile-time talks are about IWYU, qualified lookup, forward declarations, and PCH hygiene. That
@@ -3233,6 +3262,7 @@ wrong predictions from named people who were reasoning sensibly, and numbers for
     `std::optional<std::uintmax_t>` in two lines. (§36, §37)
 24. **Compute in values, form the type once.** A product of magnitudes recursed through two packs and left a type behind at every step. One `consteval` merge over arrays and one pack expansion take up to a third off the instantiations of the CODATA headers, and a token comparison replaces a two-candidate `operator==`. Where few operations run, the fixed cost of the indexing shows instead. (§20, §38)
 25. **The candidate that can never win still pays.** A product of two units also tried the six operators that make a quantity from a value, and each one computed the quantity of a unit before finding out that a unit is not a value. One cheap atom in front took 68 of 172 instantiations off a five-factor unit product and almost a fifth of the constraint checks off a CODATA header, while the TUs that use units pay for their own. Two more pieces in the first version did nothing, which a review of its comment found. (§35, §39)
+26. **Subsumption is paid for in the normal form, not in the answer.** Three overloads on public concepts took more than 25 minutes on clang 21, and none of the workflows noticed, because nobody in the library ranks overloads. Turning the nested disjunctions into a conjunction chain of cached values kept every answer and made the ranking free; keeping the old concept as a failure-only operand kept the diagnostic. (§40)
 
 **Blog-length cut:** §0 down to the 2.5.0-vs-master table as the hook, then §2 (metric choice,
 including the 0.69 and 0.97 correlations) and §6 (the `output_format` chase, ending on the
@@ -3240,6 +3270,8 @@ code/metadata split and the three refactors). One self-contained argument — *t
 is not the number that costs you* — which needs no mp-units background at all.
 
 ## Open threads
+
+- **§40 text rows.** The cached validity value raised `text/output_format`, `text/output_println` and `text/output_format_advanced` by 0.5-1.4 % constant evaluations, all in `convertible_to`, `same_as`, `totally_ordered` and `assignable` atoms. Some type that master never asked a structural question now gets asked; `attribute --why` on one of those atoms names it.
 
 - **Why §39 and §35 disagree.** A false leading atom stopped `get_quantity_spec(R{})` from being computed in §39 and did not stop `get_quantity_spec(R1)` in §35. A probe with both shapes in one TU on the same clang would say whether the difference is the argument (a reference type versus a non-type template parameter of a `quantity`), the place (template head versus requires-clause), or the compiler build. Wall time for §39 is not measured either: a `Compile cost` dispatch with `compare_ref` set to `54dbad386b` gives it.
 - **Timing for §36.** The sweep has counts only, taken on a loaded laptop. A `Compile cost` dispatch
