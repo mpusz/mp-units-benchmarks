@@ -3271,6 +3271,14 @@ is not the number that costs you* — which needs no mp-units background at all.
 
 ## Open threads
 
+- **The sign derivation of mp-units #926** (no section yet). The re-record at `f2d8a91` accepts its
+  cost for now: the `specs_broad` slope rises 10.3 -> 14.4 declarations (+40 %) and 23.0 -> 29.2
+  instantiations (+27 %) per specification, `typed_broad` about 6 %, `generic/dimensionless_and_angles`
+  13-15 %, and the ISQ umbrellas 4-8 %. The suspects are the sign each specification now computes
+  from its equation (`sign_of`, `factors_are_non_negative`) and `attach_sign` in every `*`, `/`, and
+  math function. Cutting it is the next mp-units task, and `bench.py attribute` on
+  `scaling/specs_broad_016` names the atoms to start from.
+
 - **§40 text rows** (explained in §40: a move from the include twin into the workflow). The cached validity value raised `text/output_format`, `text/output_println` and `text/output_format_advanced` by 0.5-1.4 % constant evaluations, all in `convertible_to`, `same_as`, `totally_ordered` and `assignable` atoms. Some type that master never asked a structural question now gets asked; `attribute --why` on one of those atoms names it.
 
 - **Why §39 and §35 disagree.** A false leading atom stopped `get_quantity_spec(R{})` from being computed in §39 and did not stop `get_quantity_spec(R1)` in §35. A probe with both shapes in one TU on the same clang would say whether the difference is the argument (a reference type versus a non-type template parameter of a `quantity`), the place (template head versus requires-clause), or the compiler build. Wall time for §39 is not measured either: a `Compile cost` dispatch with `compare_ref` set to `54dbad386b` gives it.
