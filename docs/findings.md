@@ -3205,6 +3205,31 @@ What the satisfaction work costs outside ranking, clang 23.1.7, libc++, C++23, m
 
 Instantiations do not move in any arm, which is why the gate never flagged this header. With modules and `import std` the first arm takes 13.8 % of the constraint checks off the whole TU, more than with headers, because the BMI has already paid the parsing. The single cached value reaches 80-90 % of the ceiling, `scaling/broad_256` loses 45 % of its constant evaluations, and three text workflows gain 1.3-1.4 %, all in standard-library concept atoms and not yet attributed. All options were ruled in favour on 2026-12-03, and a fresh-context implementation (uncommitted in mp-units, worktree `rep-concepts`) measured, clang 23.1.7, median on the use basis: constant evaluations -8.1 / -8.0 / -7.8 % at C++20/23/26 and -8.5 % with modules, constraint checks -20.2 / -15.8 / -15.9 % and -23.8 %, instantiations and declarations flat. Every overload set ranks within 1.4 s of the include-only TU on clang 21 and 23. The three `text/` rows that rose turned out to be a move, not a cost: on master the standard-library checks were paid while the headers were parsed, which the include twin also pays; now the formatting code pays them first, so they show on the use basis and fall on the whole TU. One more diagnostic detail: a nested requirement as the explanation printed the cause five times on clang 23, and a compound requirement over `std::type_identity<T>` (`{ std::type_identity<T>{} } -> Explain;`) prints it once. The LLVM report is llvm/llvm-project#248700.
 
+## 41. A sign that only a canceled factor can change
+
+mp-units #926 derives the sign of a quantity equation from its factors, and an operation that knows more than the factors records it as a tag leading the arguments of `derived_quantity_spec`: `pow<2>(isq::electric_current)` is non-negative, while `isq::electric_current * isq::electric_current` is not. To place the tag, every `*`, `/`, `pow` and `inverse` asked `sign_of` of both operands and, through `attach_sign`, of the result. The re-record at `f2d8a91` accepted the cost: the `specs_broad` slope rose from 10.3 to 14.4 declarations and from 23.0 to 29.2 instantiations per specification.
+
+`attribute` on `scaling/specs_broad_016`, `25be1440e5` against `f2d8a91852`, put `sign_of`, `strip_sign` and `attach_sign` at the top, 52 of the 102 new instantiations, and a new `derived_quantity_spec_core` at 13. The workload creates no tagged type at all. Every step is a plain `a * b` of two ISQ base quantities, so all of that work ended in "no tag".
+
+For operands without a tag or a kind, a tag can only be needed where a factor disappears. A merged exponent keeps its factor and the factor's sign (`length * length`), and so does a factor that stays. Only a canceled factor can leave the factors saying something other than the operation: `I / I` is a signed `dimensionless`, `length / length` a non-negative one. So mp-units #930 compares factor counts. A result with as many factors as both operands together is returned as computed, and anything shorter, a merge or a cancellation, takes the old path. `pow` skips the sign for an odd power, which keeps the sign of its base, and `inverse` skips it always. The untagged `derived_quantity_spec_impl` spells out its members again instead of inheriting `derived_quantity_spec_core`, which only the rare tagged specifications keep, and a `consteval` `has_sign_flag()` became the `is_sign_tagged` variable it returned.
+
+Clang 23 and libc++, C++23, use basis, measured locally:
+
+| row | before #926 (`25be1440e5`) | master (`294e85dbde`) | #930 |
+|---|---:|---:|---:|
+| `scaling/specs_broad_256` instantiations | 5,940 | 7,530 | 6,304 |
+| `scaling/specs_broad_256` function declarations | 2,655 | 3,710 | 2,905 |
+| `scaling/specs_broad_256` constraint checks | 69,713 | 84,102 | 76,295 |
+| `scaling/specs_broad_256` constant evaluations | 10,041 | 10,717 | 10,315 |
+| `scaling/typed_broad_256` instantiations | 31,046 | 32,769 | 31,730 |
+| `umbrella/isq_umbrella` instantiations, whole TU | 18,748 | 20,180 | 18,938 |
+
+Against the `f2d8a91` baselines, the `specs_broad` slope falls from 29.2 to 24.5 instantiations and from 14.4 to 11.3 declarations per step, and `typed_broad` from 127.8 to 123.7 instantiations. About three quarters of the instantiations #926 added are gone and half of the constraint checks. `specs_broad_016` keeps 14 instantiations and 355 constraint checks over `25be1440e5`. `generic/dimensionless_and_angles` keeps its cost. It pays for new result types: `sin()` returns `possibly_negative(dimensionless)[one]` and `abs()` a `non_negative` one, each a new `quantity` with new conversions.
+
+Two mistakes on the way. The first comparison asked `counts` for `origin/master`, and `checkout()` reuses a worktree by the ref's name, so it measured a checkout from before #926 and made the change look like a regression. Compare against a SHA. The first version also moved the test into a helper, `finish_product`, one more function instantiation per operation (16 in `specs_broad_016`), and declared the product `constexpr QuantitySpec auto`, one more `QuantitySpec` check per operation (256 constraint checks in `specs_broad_256`). The test is now inline and the local plain `auto`.
+
+**How to find the next one.** When a feature adds a decision to every operation, ask which inputs can change the answer, and test for them first with something the operation already has, here the lengths of two type lists.
+
 ## Talk skeleton
 
 Most compile-time talks are about IWYU, qualified lookup, forward declarations, and PCH hygiene. That
@@ -3263,6 +3288,7 @@ wrong predictions from named people who were reasoning sensibly, and numbers for
 24. **Compute in values, form the type once.** A product of magnitudes recursed through two packs and left a type behind at every step. One `consteval` merge over arrays and one pack expansion take up to a third off the instantiations of the CODATA headers, and a token comparison replaces a two-candidate `operator==`. Where few operations run, the fixed cost of the indexing shows instead. (§20, §38)
 25. **The candidate that can never win still pays.** A product of two units also tried the six operators that make a quantity from a value, and each one computed the quantity of a unit before finding out that a unit is not a value. One cheap atom in front took 68 of 172 instantiations off a five-factor unit product and almost a fifth of the constraint checks off a CODATA header, while the TUs that use units pay for their own. Two more pieces in the first version did nothing, which a review of its comment found. (§35, §39)
 26. **Subsumption is paid for in the normal form, not in the answer.** Three overloads on public concepts took more than 25 minutes on clang 21, and none of the workflows noticed, because nobody in the library ranks overloads. Turning the nested disjunctions into a conjunction chain of cached values kept every answer and made the ranking free; keeping the old concept as a failure-only operand kept the diagnostic. (§40)
+27. **Ask the question only where the answer can change.** A sign derived for every product cost a quarter more instantiations per quantity specification, although no product in the workload ever needed a sign tag. Only a canceled factor can change the answer, and comparing the lengths of two type lists the operation already had took three quarters of the cost away. (§41)
 
 **Blog-length cut:** §0 down to the 2.5.0-vs-master table as the hook, then §2 (metric choice,
 including the 0.69 and 0.97 correlations) and §6 (the `output_format` chase, ending on the
@@ -3271,13 +3297,12 @@ is not the number that costs you* — which needs no mp-units background at all.
 
 ## Open threads
 
-- **The sign derivation of mp-units #926** (no section yet). The re-record at `f2d8a91` accepts its
-  cost for now: the `specs_broad` slope rises 10.3 -> 14.4 declarations (+40 %) and 23.0 -> 29.2
-  instantiations (+27 %) per specification, `typed_broad` about 6 %, `generic/dimensionless_and_angles`
-  13-15 %, and the ISQ umbrellas 4-8 %. The suspects are the sign each specification now computes
-  from its equation (`sign_of`, `factors_are_non_negative`) and `attach_sign` in every `*`, `/`, and
-  math function. Cutting it is the next mp-units task, and `bench.py attribute` on
-  `scaling/specs_broad_016` names the atoms to start from.
+- **What #930 leaves of the #926 cost** (§41): 14 instantiations and 355 constraint checks over
+  `25be1440e5` in `scaling/specs_broad_016`. The attribution by location mixes them with line
+  shifts in the headers. Attributing #930 against its own parent instead names only the new ones.
+- **`checkout()` keys its worktree by the ref's name** (§41), so a moving ref such as
+  `origin/master` is measured as it was when the worktree was first made. Keying by the resolved
+  SHA, or refusing a branch name, would stop a stale comparison.
 
 - **§40 text rows** (explained in §40: a move from the include twin into the workflow). The cached validity value raised `text/output_format`, `text/output_println` and `text/output_format_advanced` by 0.5-1.4 % constant evaluations, all in `convertible_to`, `same_as`, `totally_ordered` and `assignable` atoms. Some type that master never asked a structural question now gets asked; `attribute --why` on one of those atoms names it.
 
