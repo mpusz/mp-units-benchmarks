@@ -3228,6 +3228,8 @@ Against the `f2d8a91` baselines, the `specs_broad` slope falls from 29.2 to 24.5
 
 Two mistakes on the way. The first comparison asked `counts` for `origin/master`, and `checkout()` reuses a worktree by the ref's name, so it measured a checkout from before #926 and made the change look like a regression. `checkout()` now keys the worktree by the commit the ref resolves to, so a moving ref is measured where it points now. The first version also moved the test into a helper, `finish_product`, one more function instantiation per operation (16 in `specs_broad_016`), and declared the product `constexpr QuantitySpec auto`, one more `QuantitySpec` check per operation (256 constraint checks in `specs_broad_256`). The test is now inline and the local plain `auto`.
 
+**What is left, and why it stays.** `attribute` of #930's merge (`f8ce1f25fb`) against its first parent (`98764d9a90`) on `specs_broad_016` names the cut alone, since both trees have the same line numbers: -88 instantiations (`sign_of` -16, `strip_sign` and `attach_sign` -14 each, `derived_quantity_spec_core` -13, `derived_quantity_character` -11) and -510 constraint checks. What stays is the merges. Steps 0 and 8 of the series are `length * length` and `time * time`, which shorten the factor list without cancelling anything, so they take the old path. A stub that skips the sign on every untagged, kind-free product removes exactly the 14 instantiations left over `25be1440e5`, and 304 of the 355 constraint checks. That stub is wrong, because a merge of a signed factor needs the tag (`isq::electric_current * isq::electric_current` is not `pow<2>`), so its saving is an upper bound: `specs_broad_256` -104 instantiations (1.6 %) and -3,999 constraint checks (5.2 %), `typed_broad_256` -28 and -3,429 (0.1 % and 0.4 %), `umbrella/isq_umbrella` -23 and -1,048 (0.1 % and 0.4 %), `real_life/glide_computer` 0 and -12. A correct version would have to tell a merge from a cancellation, or a signed factor from a non-negative one, without the sign machinery, and that test costs about as much as the work it skips. The thread is closed with the merges kept on the old path.
+
 **How to find the next one.** When a feature adds a decision to every operation, ask which inputs can change the answer, and test for them first with something the operation already has, here the lengths of two type lists.
 
 ## 40. Rewriting the symbolic-expression engine: three costs the counts hid one at a time
@@ -3312,10 +3314,6 @@ code/metadata split and the three refactors). One self-contained argument — *t
 is not the number that costs you* — which needs no mp-units background at all.
 
 ## Open threads
-
-- **What #930 leaves of the #926 cost** (§41): 14 instantiations and 355 constraint checks over
-  `25be1440e5` in `scaling/specs_broad_016`. The attribution by location mixes them with line
-  shifts in the headers. Attributing #930 against its own parent instead names only the new ones.
 
 - **§40 text rows** (explained in §40: a move from the include twin into the workflow). The cached validity value raised `text/output_format`, `text/output_println` and `text/output_format_advanced` by 0.5-1.4 % constant evaluations, all in `convertible_to`, `same_as`, `totally_ordered` and `assignable` atoms. Some type that master never asked a structural question now gets asked; `attribute --why` on one of those atoms names it.
 
