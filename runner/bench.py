@@ -518,10 +518,15 @@ def build_modules(repo: Path, tc: Toolchain, workdir: Path, trace=False):
 
 
 def checkout(repo: Path, ref, cache: Path):
-    """Create (or reuse) a detached worktree of `repo` at `ref`."""
-    wt = cache / ref.replace("/", "_")
+    """Create (or reuse) a detached worktree of `repo` at `ref`.
+
+    The cache is keyed by the commit `ref` resolves to now, not by its name: keyed by name, a moving
+    ref such as `origin/master` kept measuring the tree it pointed to when the worktree was first
+    made, and reported a false regression (§41)."""
+    sha = run(["git", "-C", str(repo), "rev-parse", "--verify", f"{ref}^{{commit}}"]).stdout.strip()
+    wt = cache / sha
     if not wt.exists():
-        run(["git", "-C", str(repo), "worktree", "add", "--detach", str(wt), ref])
+        run(["git", "-C", str(repo), "worktree", "add", "--detach", str(wt), sha])
     return wt
 
 

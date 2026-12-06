@@ -3226,7 +3226,7 @@ Clang 23 and libc++, C++23, use basis, measured locally:
 
 Against the `f2d8a91` baselines, the `specs_broad` slope falls from 29.2 to 24.5 instantiations and from 14.4 to 11.3 declarations per step, and `typed_broad` from 127.8 to 123.7 instantiations. About three quarters of the instantiations #926 added are gone and half of the constraint checks. `specs_broad_016` keeps 14 instantiations and 355 constraint checks over `25be1440e5`. `generic/dimensionless_and_angles` keeps its cost. It pays for new result types: `sin()` returns `possibly_negative(dimensionless)[one]` and `abs()` a `non_negative` one, each a new `quantity` with new conversions.
 
-Two mistakes on the way. The first comparison asked `counts` for `origin/master`, and `checkout()` reuses a worktree by the ref's name, so it measured a checkout from before #926 and made the change look like a regression. Compare against a SHA. The first version also moved the test into a helper, `finish_product`, one more function instantiation per operation (16 in `specs_broad_016`), and declared the product `constexpr QuantitySpec auto`, one more `QuantitySpec` check per operation (256 constraint checks in `specs_broad_256`). The test is now inline and the local plain `auto`.
+Two mistakes on the way. The first comparison asked `counts` for `origin/master`, and `checkout()` reuses a worktree by the ref's name, so it measured a checkout from before #926 and made the change look like a regression. `checkout()` now keys the worktree by the commit the ref resolves to, so a moving ref is measured where it points now. The first version also moved the test into a helper, `finish_product`, one more function instantiation per operation (16 in `specs_broad_016`), and declared the product `constexpr QuantitySpec auto`, one more `QuantitySpec` check per operation (256 constraint checks in `specs_broad_256`). The test is now inline and the local plain `auto`.
 
 **How to find the next one.** When a feature adds a decision to every operation, ask which inputs can change the answer, and test for them first with something the operation already has, here the lengths of two type lists.
 
@@ -3316,9 +3316,6 @@ is not the number that costs you* — which needs no mp-units background at all.
 - **What #930 leaves of the #926 cost** (§41): 14 instantiations and 355 constraint checks over
   `25be1440e5` in `scaling/specs_broad_016`. The attribution by location mixes them with line
   shifts in the headers. Attributing #930 against its own parent instead names only the new ones.
-- **`checkout()` keys its worktree by the ref's name** (§41), so a moving ref such as
-  `origin/master` is measured as it was when the worktree was first made. Keying by the resolved
-  SHA, or refusing a branch name, would stop a stale comparison.
 
 - **§40 text rows** (explained in §40: a move from the include twin into the workflow). The cached validity value raised `text/output_format`, `text/output_println` and `text/output_format_advanced` by 0.5-1.4 % constant evaluations, all in `convertible_to`, `same_as`, `totally_ordered` and `assignable` atoms. Some type that master never asked a structural question now gets asked; `attribute --why` on one of those atoms names it.
 
