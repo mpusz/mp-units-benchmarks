@@ -3271,6 +3271,21 @@ What the 100 ms on GCC consists of is not measured. The counts that the gate rea
 
 **How to find the next one.** A total that falls by a third can hide a row that grows by a sixth. Read the control workflow first: what it gains is paid by every TU of every user.
 
+## 43. The metacost rules against real TUs: nothing left to take
+
+metacost prices four patterns whose cost grows with the work: a call that clang evaluates again in arithmetic or in a `constexpr` local, non-dependent work in a template body, a pack reduced by recursion, and a long chain of dependent aliases on GCC. The audit of 2026-12-21 looked for each in mp-units master `7969d61`, clang 23 and libc++, C++26, on nine workflows (`real_life/glide_computer`, `isq/overload_sets`, `scaling/typed_broad_064`, `umbrella/isq_umbrella`, `isq/derived_spec_conversions`, `constants/codata_expressions`, `affine/temperature_points`, `generic/dimensionless_and_angles`, `parity/kinetic_energy`). The traces were read at granularity 0, top-level evaluations only, and an evaluation counted as repeated when the same source location was evaluated again under the same enclosing instantiation.
+
+- **Repeated evaluations** take 1.2 % to 2.8 % of a TU, spread over many sites. The largest are `pow_check_of` (5 to 8 ms in every TU), `explicitly_convertible` in `quantity_spec_conversion.h:105`, whose comparison in a `consteval` return gets the extra `EvaluateForOverflow` (up to 10 ms in `isq_umbrella`), and `unit_conversion_impl.h:186` with the same shape (2 ms).
+- **Non-dependent work in a body**: no site stands out by count. The site evaluated most often, `unit_definitions.h:1044` (about 675 times per TU), costs 6 to 8 ms.
+- **Packs reduced by recursion**: `factor_of_kind`, `type_list_sort_impl` and `type_list_unique_impl` recurse, but over the factors of one equation, and none of them shows among the deep recursions of the traces.
+- **Dependent alias chains**: the longest in the headers has 6 steps (`quantity_spec_equation_conversion.h:472`), far below where GCC turns quadratic.
+
+What the traces do show is algorithmic. The deepest self-recursions are the conversion engine's, `best_expansion` to depth 22 and `reduce` to 16 in `isq_umbrella`, with 1.4 to 1.7 s inclusive of a 6.1 s TU: the definition-time check of `QUANTITY_SPEC`, left to the V3 engine. `get_canonical_unit_impl` recurses to depth 12 in `codata_expressions` (310 ms of 4.3 s), following how deep units are defined in terms of other units.
+
+One fixed cost turned up in every TU: `std::text_encoding::literal().mib()`, which `text_tools.h:170` and `unit_magnitude_text.h:77` evaluate on every call, and the tables of libc++ `<text_encoding>` behind it, together about 60 to 150 ms per TU on clang. Keeping the answer in a variable or dropping the header did not move the CPU time of five workflows beyond the noise of a loaded WSL machine (best of 7, interleaved: -5 % to +3 % on clang, -4 % to +7 % on GCC, the unchanged variant included). It is below the threshold the maintainer set the same day, so it stays.
+
+**How to find the next one.** A rule priced on an empty body names what to look for in a real TU; the trace says whether it is there. Here the library already followed the rules, and what remains is the algorithm.
+
 ## Talk skeleton
 
 Most compile-time talks are about IWYU, qualified lookup, forward declarations, and PCH hygiene. That
@@ -3331,6 +3346,7 @@ wrong predictions from named people who were reasoning sensibly, and numbers for
 26. **Subsumption is paid for in the normal form, not in the answer.** Three overloads on public concepts took more than 25 minutes on clang 21, and none of the workflows noticed, because nobody in the library ranks overloads. Turning the nested disjunctions into a conjunction chain of cached values kept every answer and made the ranking free; keeping the old concept as a failure-only operand kept the diagnostic. (§40)
 27. **Ask the question only where the answer can change.** A sign derived for every product cost a quarter more instantiations per quantity specification, although no product in the workload ever needed a sign tag. Only a canceled factor can change the answer, and comparing the lengths of two type lists the operation already had took three quarters of the cost away. (§41)
 28. **The answer to the opening slide.** On a quiet machine, master builds the corpus 38.5 % faster than 2.5.0 on clang and 18.9 % on GCC, with about a third of the peak memory on clang and half on GCC. The control workflow grew: 100 ms on GCC that every TU pays before it defines anything. (§42)
+29. **The rules, checked against the library they came from.** Four patterns that metacost shows growing with the work, looked for in nine real TUs: repeated evaluations take 1 % to 3 %, and the other three are not there. What is left is the conversion engine's algorithm. (§43)
 
 **Blog-length cut:** §0 down to the 2.5.0-vs-master table as the hook, then §2 (metric choice,
 including the 0.69 and 0.97 correlations) and §6 (the `output_format` chase, ending on the
