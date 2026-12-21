@@ -3248,6 +3248,29 @@ What is left: constant evaluations +2 to +3 % on the whole TU of the text-output
 
 **How to find the next one.** A count that falls in one column can rise in another: read all of them, on both bases and on the modules arm, before a design is kept. Under modules, check what an importer loads, not only what it instantiates: a type that remembers how it was computed is paid for by everyone who names it.
 
+## 42. 2.5.0 against master on a quiet machine
+
+The reference run of 2026-12-21: native Ubuntu on a Core Ultra 9 285H, the performance governor, `bench.py time` pinned to one CPU, best of 3, mp-units `v2.5.0` against master `116caae9a6`, clang 23.1.8 and GCC 16.2. The corpus totals spread 0.1 % between repetitions, so every difference below is above the noise. Results in `results/native-20261221/`.
+
+Over the 69 workflows both trees can build:
+
+| compiler | v2.5.0 | master | change | peak memory, v2.5.0 → master |
+|---|---:|---:|---:|---:|
+| clang 23 | 164,568 ms | 101,253 ms | -38.5 % | 2,858 → 871 MiB |
+| GCC 16 | 102,078 ms | 82,805 ms | -18.9 % | 1,258 → 633 MiB |
+
+Half of the workflows are 31 % to 39 % faster on clang and 17 % to 23 % on GCC; on clang, `parity/kinetic_energy` 2,035 → 1,234 ms, `include/cstdio+si` 1,908 → 1,166 ms. The largest gains are where the work grows with use: `scaling/typed_broad_256` 15,909 → 5,394 ms on clang (-66 %) and 6,055 → 2,993 ms on GCC (-51 %), `isq/overload_sets` 4,608 → 2,302 ms (-50 %) and 2,395 → 1,592 ms (-34 %).
+
+Nine rows grew, and they split into three groups.
+
+- **More library.** `umbrella/isq_atomic_and_nuclear_physics_umbrella`, +136 % on clang and +118 % on GCC: its header defined no quantity in 2.5.0 and defines 36 now, from ISO 80000-10. `isq/mechanics.h` also includes `isq/shared_quantities.h` now.
+- **A fixed cost of the core on GCC.** `control/core_only` 590 → 689 ms on GCC (+17 %, peak 225 → 274 MiB) and 645 → 686 ms on clang (+6 %); `include/cstdio+spec_workload` follows it. The slope fell: `scaling/specs_broad_256` is 22 % faster on GCC and 33 % on clang. So what grew is what every TU pays before it defines anything, about 100 ms on GCC, and that alone covers `specs_broad_016` (+10 % on GCC).
+- **Both together.** The ISQ umbrellas: `isq_umbrella` +19 % on clang and +26 % on GCC, `isq_mechanics_umbrella` +25 % and `isq_thermodynamics_umbrella` +23 % on GCC. `thermodynamics.h` has the same 52 specifications in both trees, so on GCC most of its +200 ms is the core.
+
+What the 100 ms on GCC consists of is not measured. The counts that the gate reads are clang's, and clang shows less than half of it.
+
+**How to find the next one.** A total that falls by a third can hide a row that grows by a sixth. Read the control workflow first: what it gains is paid by every TU of every user.
+
 ## Talk skeleton
 
 Most compile-time talks are about IWYU, qualified lookup, forward declarations, and PCH hygiene. That
@@ -3307,6 +3330,7 @@ wrong predictions from named people who were reasoning sensibly, and numbers for
 25. **The candidate that can never win still pays.** A product of two units also tried the six operators that make a quantity from a value, and each one computed the quantity of a unit before finding out that a unit is not a value. One cheap atom in front took 68 of 172 instantiations off a five-factor unit product and almost a fifth of the constraint checks off a CODATA header, while the TUs that use units pay for their own. Two more pieces in the first version did nothing, which a review of its comment found. (§35, §39)
 26. **Subsumption is paid for in the normal form, not in the answer.** Three overloads on public concepts took more than 25 minutes on clang 21, and none of the workflows noticed, because nobody in the library ranks overloads. Turning the nested disjunctions into a conjunction chain of cached values kept every answer and made the ranking free; keeping the old concept as a failure-only operand kept the diagnostic. (§40)
 27. **Ask the question only where the answer can change.** A sign derived for every product cost a quarter more instantiations per quantity specification, although no product in the workload ever needed a sign tag. Only a canceled factor can change the answer, and comparing the lengths of two type lists the operation already had took three quarters of the cost away. (§41)
+28. **The answer to the opening slide.** On a quiet machine, master builds the corpus 38.5 % faster than 2.5.0 on clang and 18.9 % on GCC, with about a third of the peak memory on clang and half on GCC. The control workflow grew: 100 ms on GCC that every TU pays before it defines anything. (§42)
 
 **Blog-length cut:** §0 down to the 2.5.0-vs-master table as the hook, then §2 (metric choice,
 including the 0.69 and 0.97 correlations) and §6 (the `output_format` chase, ending on the
@@ -3315,6 +3339,7 @@ is not the number that costs you* — which needs no mp-units background at all.
 
 ## Open threads
 
+- **The core's fixed cost on GCC** (§42). `control/core_only` is 99 ms and 49 MiB larger on GCC 16 than in 2.5.0, 41 ms on clang 23. A `-ftime-report` of `core_only` for both trees on GCC, then a bisection of the core headers between `v2.5.0` and master, says which part pays it.
 - **§40 text rows** (explained in §40: a move from the include twin into the workflow). The cached validity value raised `text/output_format`, `text/output_println` and `text/output_format_advanced` by 0.5-1.4 % constant evaluations, all in `convertible_to`, `same_as`, `totally_ordered` and `assignable` atoms. Some type that master never asked a structural question now gets asked; `attribute --why` on one of those atoms names it.
 
 - **Why §39 and §35 disagree.** A false leading atom stopped `get_quantity_spec(R{})` from being computed in §39 and did not stop `get_quantity_spec(R1)` in §35. A probe with both shapes in one TU on the same clang would say whether the difference is the argument (a reference type versus a non-type template parameter of a `quantity`), the place (template head versus requires-clause), or the compiler build. Wall time for §39 is not measured either: a `Compile cost` dispatch with `compare_ref` set to `54dbad386b` gives it.
