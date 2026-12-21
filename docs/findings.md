@@ -3267,7 +3267,7 @@ Nine rows grew, and they split into three groups.
 - **A fixed cost of the core on GCC.** `control/core_only` 590 → 689 ms on GCC (+17 %, peak 225 → 274 MiB) and 645 → 686 ms on clang (+6 %); `include/cstdio+spec_workload` follows it. The slope fell: `scaling/specs_broad_256` is 22 % faster on GCC and 33 % on clang. So what grew is what every TU pays before it defines anything, about 100 ms on GCC, and that alone covers `specs_broad_016` (+10 % on GCC).
 - **Both together.** The ISQ umbrellas: `isq_umbrella` +19 % on clang and +26 % on GCC, `isq_mechanics_umbrella` +25 % and `isq_thermodynamics_umbrella` +23 % on GCC. `thermodynamics.h` has the same 52 specifications in both trees, so on GCC most of its +200 ms is the core.
 
-What the 100 ms on GCC consists of is not measured. The counts that the gate reads are clang's, and clang shows less than half of it.
+What the 100 ms on GCC consists of is not measured. The counts that the gate reads are clang's, and clang shows less than half of it. The maintainer ruled it out of scope (2026-12-21): a fixed 100 ms per TU is below what a user notices. The same day he ruled out the `import mp_units;` build on clang 20, twice as slow as with 2.5.0 in the weekly run, because the work goes to the newest compilers and an old one that is slower is a reason to upgrade.
 
 **How to find the next one.** A total that falls by a third can hide a row that grows by a sixth. Read the control workflow first: what it gains is paid by every TU of every user.
 
@@ -3339,7 +3339,6 @@ is not the number that costs you* — which needs no mp-units background at all.
 
 ## Open threads
 
-- **The core's fixed cost on GCC** (§42). `control/core_only` is 99 ms and 49 MiB larger on GCC 16 than in 2.5.0, 41 ms on clang 23. A `-ftime-report` of `core_only` for both trees on GCC, then a bisection of the core headers between `v2.5.0` and master, says which part pays it.
 - **§40 text rows** (explained in §40: a move from the include twin into the workflow). The cached validity value raised `text/output_format`, `text/output_println` and `text/output_format_advanced` by 0.5-1.4 % constant evaluations, all in `convertible_to`, `same_as`, `totally_ordered` and `assignable` atoms. Some type that master never asked a structural question now gets asked; `attribute --why` on one of those atoms names it.
 
 - **Why §39 and §35 disagree.** A false leading atom stopped `get_quantity_spec(R{})` from being computed in §39 and did not stop `get_quantity_spec(R1)` in §35. A probe with both shapes in one TU on the same clang would say whether the difference is the argument (a reference type versus a non-type template parameter of a `quantity`), the place (template head versus requires-clause), or the compiler build. Wall time for §39 is not measured either: a `Compile cost` dispatch with `compare_ref` set to `54dbad386b` gives it.
